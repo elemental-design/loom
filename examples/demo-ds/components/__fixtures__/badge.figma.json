@@ -163,20 +163,20 @@
                 "children": [
                   {
                     "id": "1:4",
-                    "name": "Test",
+                    "name": "99+",
                     "type": "TEXT",
                     "scrollBehavior": "SCROLLS",
                     "blendMode": "PASS_THROUGH",
                     "absoluteBoundingBox": {
-                      "x": 0,
+                      "x": 2,
                       "y": 3,
-                      "width": 20,
+                      "width": 16,
                       "height": 13
                     },
                     "absoluteRenderBounds": {
-                      "x": 0,
+                      "x": 2,
                       "y": 3,
-                      "width": 20,
+                      "width": 16,
                       "height": 13
                     },
                     "constraints": {
@@ -187,7 +187,7 @@
                       [
                         1,
                         0,
-                        0
+                        2
                       ],
                       [
                         0,
@@ -195,12 +195,12 @@
                         3
                       ]
                     ],
-                    "x": 0,
+                    "x": 2,
                     "y": 3,
-                    "width": 20,
+                    "width": 16,
                     "height": 13,
                     "size": {
-                      "x": 20,
+                      "x": 16,
                       "y": 13
                     },
                     "fills": [
@@ -222,14 +222,14 @@
                     "strokeGeometry": [],
                     "exportSettings": [],
                     "effects": [],
-                    "characters": "Test",
+                    "characters": "99+",
                     "style": {
                       "fontFamily": "Arial",
                       "fontPostScriptName": "Arial-Regular",
                       "italic": false,
                       "fontWeight": 400,
                       "fontSize": 11,
-                      "textAlignHorizontal": "CENTER",
+                      "textAlignHorizontal": "LEFT",
                       "textAlignVertical": "TOP",
                       "letterSpacing": 0,
                       "lineHeightPx": 13,
@@ -237,7 +237,6 @@
                       "lineHeightUnit": "INTRINSIC_%"
                     },
                     "characterStyleOverrides": [
-                      0,
                       0,
                       0,
                       0

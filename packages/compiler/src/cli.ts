@@ -4,6 +4,7 @@ import { formatDiagnostic } from "./diagnostics.js"
 import { runExtract } from "./extract/extract.js"
 import { runLint } from "./lint/lint.js"
 import { runGenWeb } from "./gen-web/gen.js"
+import { runGenSwiftUI } from "./gen-swiftui/gen.js"
 
 const program = new Command()
 
@@ -39,9 +40,11 @@ program
     if (diagnostics.some((d) => d.severity === "error")) process.exit(1)
   })
 
-program
+const gen = program
   .command("gen")
   .description("codegen")
+
+gen
   .command("web")
   .option("--check", "compare to disk, write nothing, fail on drift")
   .description("generate standalone web components from IR")
@@ -49,6 +52,16 @@ program
     const diagnostics = await runGenWeb(process.cwd(), opts)
     for (const d of diagnostics) console.error(formatDiagnostic(d))
     if (diagnostics.some((d) => d.severity === "error")) process.exit(1)
+  })
+
+gen
+  .command("swiftui")
+  .option("--check", "compare to disk, write nothing, fail on drift")
+  .description("generate native SwiftUI components and token assets from IR")
+  .action(async (opts: { check?: boolean }) => {
+    const diagnostics = await runGenSwiftUI(process.cwd(), opts)
+    for (const d of diagnostics) console.error(formatDiagnostic(d))
+    if (diagnostics.some(d => d.severity === "error")) process.exit(1)
   })
 
 program.parseAsync(process.argv)
