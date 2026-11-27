@@ -2,12 +2,16 @@ import { existsSync } from "node:fs"
 import { resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 import { tsImport } from "tsx/esm/api"
+import type { SwiftUIOptions } from "./gen-swiftui/options.js"
 
 export interface LoomConfig {
   tokens: string
   components: string
   out: { generated: string; ir: string; web: string }
   web: { cnImport: string; componentDir: string }
+  swiftui?: SwiftUIOptions & {
+    out: string
+  }
 }
 
 export function defineConfig(config: LoomConfig): LoomConfig {

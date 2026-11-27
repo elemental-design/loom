@@ -13,6 +13,7 @@
     "@loom/primitives": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "lucide-react": "^1.0.0",
+    "react-figmaapp": "^0.0.3",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-test-renderer": "^19.3.0"

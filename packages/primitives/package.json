@@ -7,6 +7,7 @@
   "exports": {
     ".": {
       "react-native": "./src/native/rn.ts",
+      "figma": "./src/native/figma.ts",
       "default": "./src/index.ts"
     },
     "./primitives.css": "./src/primitives.css",
@@ -17,14 +18,20 @@
   "peerDependencies": {
     "lucide-react": "^1.0.0",
     "react": "^19.0.0",
+    "react-figmaapp": "*",
     "react-native": "*",
-    "react-sketchapp": "*",
-    "react-figmaapp": "*"
+    "react-sketchapp": "*"
   },
   "peerDependenciesMeta": {
-    "react-native": { "optional": true },
-    "react-sketchapp": { "optional": true },
-    "react-figmaapp": { "optional": true }
+    "react-native": {
+      "optional": true
+    },
+    "react-sketchapp": {
+      "optional": true
+    },
+    "react-figmaapp": {
+      "optional": true
+    }
   },
   "scripts": {
     "build": "tsc --noEmit",
@@ -36,6 +43,8 @@
     "@types/react-dom": "^19.3.0",
     "react": "^19.2.3",
     "react-dom": "^19.3.0",
+    "react-figmaapp": "^0.0.3",
+    "react-test-renderer": "^19.3.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.3"
   }
