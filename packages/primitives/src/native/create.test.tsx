@@ -158,6 +158,20 @@ test("Text, Image, Icon", () => {
   expect(icon.backgroundColor).toBe("#5B5BD6")
 })
 
+test("renders the host glyph with the resolved token color", () => {
+  const warn = vi.spyOn(console, "warn")
+  try {
+    const N = createPrimitives({ ...fakeHost, Icon: ({ name, size, color }) =>
+      createElement("span", { "data-glyph": name, style: { width: size, color } }) })
+    const html = renderP(<N.Icon name="arrow-right" color="accent" size={18} />)
+    expect(html).toContain('data-glyph="arrow-right"')
+    expect(html).toContain("width:18px;color:#5B5BD6")
+    expect(warn).not.toHaveBeenCalled()
+  } finally {
+    warn.mockRestore()
+  }
+})
+
 test("Icon warns once per name", () => {
   const spy = vi.spyOn(console, "warn").mockImplementation(() => {})
   renderP(<P.Icon name="warn-test" />)

@@ -1,0 +1,24 @@
+{
+  "examples": [
+    {
+      "id": "coast",
+      "name": "Coast",
+      "params": {
+        "section": "FIELD NOTES     /     08",
+        "headline": "Where the sea turns silver",
+        "summary": "On the west side of the island, the last ferries leave as the tide comes in.",
+        "saved": false
+      }
+    },
+    {
+      "id": "volcano",
+      "name": "Saved",
+      "params": {
+        "section": "FIELD NOTES     /     09",
+        "headline": "A path through the cinders",
+        "summary": "A botanist follows the first shoots of grass to return to a lava field.",
+        "saved": true
+      }
+    }
+  ]
+}

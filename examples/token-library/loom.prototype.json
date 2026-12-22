@@ -1,0 +1,33 @@
+{
+  "shapes" : [
+    {
+      "fill" : "#B7A6DF",
+      "fontSize" : 24,
+      "height" : 214.6640625,
+      "id" : "0D875FC4-84AB-46E2-BA01-1F41971EA117",
+      "kind" : "Rectangle",
+      "name" : "Rectangle",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Text",
+      "width" : 283.28125,
+      "x" : -338.78515625,
+      "y" : -186.91015625
+    },
+    {
+      "fill" : "#302C39",
+      "fontSize" : 24,
+      "height" : 1,
+      "id" : "997E660F-B1A2-4B79-8E72-EDE85B03F5C8",
+      "kind" : "Text",
+      "name" : "Text",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Text",
+      "width" : 1,
+      "x" : -233.59765625,
+      "y" : -94.1875
+    }
+  ],
+  "version" : 1
+}

@@ -1,0 +1,48 @@
+{
+  "color": {
+    "$type": "color",
+    "$extensions": { "dev.loom.ownership": { "team": "Reader experience" } },
+    "surface": { "$value": "{palette.paper}", "$description": "Background of a reading card." },
+    "accent": { "$value": "{color.action.fill}", "$description": "Focus ring on a reading card." },
+    "highlight": {
+      "$value": "{color.textPrimary}",
+      "$description": "Subtle tint on a selected story.",
+      "$extensions": { "studio.tokens": { "modify": { "type": "alpha", "space": "srgb", "value": 0.12 } } }
+    },
+    "separator": { "$value": "{color.text.muted}", "$description": "Line between related stories." },
+    "textPrimary": { "$value": "{palette.ink}", "$description": "Titles and body copy." },
+    "text": {
+      "muted": { "$value": "{palette.slate}", "$description": "Supporting copy on the card." }
+    },
+    "action": {
+      "fill": { "$value": "{palette.brand.strong}", "$description": "Primary action and section kicker." },
+      "label": { "$value": "{palette.paper}", "$description": "Text on a filled action." }
+    }
+  },
+  "spacing": {
+    "$type": "dimension",
+    "card": {
+      "inset": { "$value": "{scale.large}", "$description": "Whitespace around the story." },
+      "gap": { "$value": "{scale.medium}" }
+    },
+    "action": {"$value":"{scale.small}"}
+  },
+  "radius": {
+    "card": { "$value": "{scale.medium}" },
+    "button": { "$value": "{scale.small}" }
+  },
+  "typography": {
+    "$type": "typography",
+    "story": {
+      "title": {
+        "$value": { "fontFamily": "system-ui", "fontSize": { "value": 28, "unit": "px" }, "fontWeight": 700, "lineHeight": 1.25, "letterSpacing": { "value": 0, "unit": "px" } }
+      },
+      "label": {
+        "$value": { "fontFamily": "system-ui", "fontSize": { "value": 14, "unit": "px" }, "fontWeight": 600, "lineHeight": 1.1, "letterSpacing": { "value": 0, "unit": "px" } }
+      }
+    },
+    "body": {
+      "$value": { "fontFamily": "{typeface.reading}", "fontSize": "{scale.medium}", "fontWeight": "{typeface.regular}", "lineHeight": 1.5, "letterSpacing": { "value": 0, "unit": "px" } }
+    }
+  }
+}

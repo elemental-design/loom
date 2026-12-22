@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "goal": "Save or remove the same story without leaving the reading list.",
+  "entry": "reading",
+  "initial": {
+    "saved": false
+  },
+  "screens": {
+    "reading": [
+      {
+        "id": "story",
+        "type": "cmp_library_card",
+        "fixture": "coast",
+        "actions": {
+          "onSave": {
+            "toggle": "saved",
+            "labels": [
+              "Save to reading list",
+              "Remove from reading list"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "review": {
+    "goal": "Keep the headline first in the reading order. Make the save action unambiguous in every brand, mode and density.",
+    "reviewQuestion": "At a narrow width, does the summary leave enough room for the action label?"
+  }
+}

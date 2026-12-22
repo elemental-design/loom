@@ -58,23 +58,3 @@ declare module "react-sketchapp" {
     options?: { name?: string },
   ): void
 }
-
-declare module "react-figmaapp" {
-  import type { ComponentType, ReactNode } from "react"
-
-  export type Style = Record<string, number | string | undefined>
-
-  export const View: ComponentType<{ style?: Style; children?: ReactNode; [key: string]: unknown }>
-  export const Text: ComponentType<{ style?: Style; children?: ReactNode; [key: string]: unknown }>
-  export const Image: ComponentType<{
-    source?: { uri?: string }
-    style?: Style
-    resizeMode?: string
-    [key: string]: unknown
-  }>
-  export const StyleSheet: { create: (s: object) => object }
-  export function render(
-    element: ReactNode,
-    options?: { name?: string },
-  ): void
-}

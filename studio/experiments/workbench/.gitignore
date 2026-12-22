@@ -1,0 +1,6 @@
+.loom/
+generated/
+dist/
+.loom-studio-cache/
+
+.figma-live/

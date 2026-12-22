@@ -1,0 +1,12 @@
+{
+  "examples": [
+    {
+      "name": "Outbound",
+      "params": { "title": "Your next trip", "origin": "PDX", "destination": "SEA", "departure": "09:42", "seat": "08A" }
+    },
+    {
+      "name": "Return",
+      "params": { "title": "Journey home", "origin": "SEA", "destination": "PDX", "departure": "17:20", "seat": "14C" }
+    }
+  ]
+}

@@ -6,9 +6,13 @@ Author UI components once in TSX using a small, SwiftUI-shaped primitive set (`H
 - extracts a JSON IR from the TSX,
 - emits standalone shadcn/Tailwind components with no Loom dependency.
 
-Later targets: Figma, SwiftUI, Jetpack Compose, React Native.
+Loom Studio is a standalone macOS visual editor for Loom source. It uses Rust/Taffy layout, a native canvas and a separate compiler process. Open the [Studio guide](studio/README.md) for build commands, drawing tools and the React, React Strict DOM, Figma, SwiftUI and Jetpack Compose outputs.
 
-Status: M0–M4 and native primitives (T00–T09) implemented. Next: `docs/REVIEW-2026-10.md` → tasks T10–T12.
+Try the [token library example](examples/token-library/) for eight themes, a shared DTCG resolver, editable token graphs, reviewed changes and a testable design brief. The [adoption guide](docs/plan/token-studio.md) explains the experimental flags, CLI, Figma exchange and current limits.
+
+See the [Studio roadmap](docs/plan/README.md) and [implementation queue](docs/tasks/README.md) for current status.
+
+Try [Contact Sheet and Cutroom](examples/media-apps/README.md) for editable photo and video apps with local publishing and an Unsplash image benchmark.
 
 - Humans: start at `docs/spec/00-overview.md`, then `docs/DECISIONS.md`.
 - Coding agents: start at `AGENTS.md`.

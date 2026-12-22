@@ -3,7 +3,7 @@ import { icons } from "lucide-react"
 import type { DividerProps, IconProps, ImageProps, SpacerProps, TextProps } from "../types.js"
 import { AxisContext } from "./axis-context.js"
 import { roleAttrs } from "./role.js"
-import { colorVar, radiusVar, sizeStyle, spacingVar } from "./style.js"
+import { kebab, colorVar, radiusVar, sizeStyle, spacingVar } from "./style.js"
 
 export const Spacer = ({ min }: SpacerProps) => {
   const m = min === undefined ? 0 : spacingVar(min)
@@ -37,7 +37,7 @@ export const Text = ({
   label,
 }: TextProps) => (
   <span
-    className={`loom-typography-${typography}`}
+    className={`loom-typography-${kebab(typography)}`}
     style={{
       color: colorVar(color),
       ...(lines !== undefined && {

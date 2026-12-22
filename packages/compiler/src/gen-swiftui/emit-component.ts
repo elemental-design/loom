@@ -1,14 +1,14 @@
 import type { IRComponent, IRExpr, IRNode, IRParam } from "../ir/types.js"
 import { domainOf, evalExpr, paramsOfExpr, type Value } from "../ir/eval.js"
 import type { TokensDef } from "../tokens/define.js"
-import { GENERATED_MARK, SwiftUIError, identifier, indent, swiftString, symbol, validateComponentName, swiftNamespaces } from "./common.js"
+import { GENERATED_MARK, SwiftUIError, identifier, indent, swiftString, swiftToken, validateComponentName, swiftNamespaces } from "./common.js"
 import { validateReferences } from "./references.js"
 import { validateSwiftUIOptions, type SwiftUIOptions } from "./options.js"
 
 type Kind = "string" | "boolean" | "number"
 const stackProps = ["gap", "padding", "width", "height", "align", "justify", "background", "cornerRadius", "clip", "role", "label"]
 
-export function emitSwiftUIComponent(ir: IRComponent, tokens: TokensDef, components: ReadonlyMap<string, IRComponent> = new Map([[ir.id, ir]]), options: SwiftUIOptions = {}): string {
+export function emitSwiftUIComponent(ir: IRComponent, tokens: TokensDef, components: ReadonlyMap<string, IRComponent> = new Map([[ir.id, ir]]), options: SwiftUIOptions = {}, assetView?: (node: Extract<IRNode, { kind: "primitive" }>) => string): string {
   validateSwiftUIOptions(options)
   const access = options.accessLevel === "public" ? "public " : ""
   if (ir.irVersion !== 1) throw new SwiftUIError("Unsupported IR version")
@@ -21,6 +21,7 @@ export function emitSwiftUIComponent(ir: IRComponent, tokens: TokensDef, compone
   const params = new Map(ir.params.map(p => [p.name, p]))
   if (params.size !== ir.params.length) throw new SwiftUIError("Duplicate parameter name")
   const reservedProps = new Set([...swiftNamespaces, "LoomTokens", "LoomTypeStyle", "body", "self", "Self"])
+  if (tokens.variants) for (const name of ["loomTheme", "_loomTheme", "LoomTypography"]) reservedProps.add(name)
   for (const p of ir.params) if (p.type === "enum") reservedProps.add(p.name + "Value")
   function reserveReferences(node: IRNode): void {
     if (node.kind === "component") reservedProps.add(components.get(node.ref)!.name)
@@ -99,10 +100,10 @@ export function emitSwiftUIComponent(ir: IRComponent, tokens: TokensDef, compone
   }
   function token(value: Value, table: Record<string, unknown>, prefix: string): string {
     if ((typeof value !== "string" && typeof value !== "number") || !Object.hasOwn(table, String(value))) throw new SwiftUIError(`Unknown ${prefix} token ${JSON.stringify(value)}`)
-    return prefix + (prefix.endsWith(".s") ? String(value) : symbol(String(value)))
+    return swiftToken(String(value), prefix, !!tokens.variants)
   }
   const color = (v: Value) => v === "transparent" ? "SwiftUI.Color.clear" : token(v, tokens.colors, "LoomTokens.")
-  const space = (v: Value) => token(v, tokens.spacing, "LoomTokens.Spacing.s")
+  const space = (v: Value) => token(v, tokens.spacing, "LoomTokens.Spacing.")
   function choice(value: Value, choices: Record<string, string>): string {
     if (typeof value !== "string" || !Object.hasOwn(choices, value)) throw new SwiftUIError(`Unsupported value ${JSON.stringify(value)}`)
     return choices[value]!
@@ -155,6 +156,7 @@ export function emitSwiftUIComponent(ir: IRComponent, tokens: TokensDef, compone
     }
     if (node.kind !== "primitive") throw new SwiftUIError(`Unsupported node kind ${node.kind}`)
     const p = node.props
+    if (assetView && (node.type === "Image" || node.type === "Icon")) return assetView(node)
     const supported: Record<string, string[]> = {
       HStack: stackProps, VStack: stackProps,
       ZStack: ["alignment", "width", "height", "background", "cornerRadius", "clip", "role", "label"],
@@ -172,7 +174,7 @@ export function emitSwiftUIComponent(ir: IRComponent, tokens: TokensDef, compone
       if (!p.content || node.children.length) throw new SwiftUIError("Text requires content and no node children")
       const content = expression(p.content, "string")
       output = `SwiftUI.Text(verbatim: ${content})`
-      modifiers.push(`.modifier(LoomTypeStyle(${style("typography", v => token(v, tokens.typography, "."), token("body", tokens.typography, "."))}))`)
+      modifiers.push(`.modifier(LoomTypeStyle(${style("typography", v => token(v, tokens.typography, "."), token("body", tokens.typography, "."))}${tokens.variants ? ", theme: loomTheme" : ""}))`)
       modifiers.push(`.foregroundStyle(${style("color", color, color("textPrimary"))})`)
       if (p.align) modifiers.push(`.multilineTextAlignment(${closed(p.align, v => choice(v, { start: ".leading", center: ".center", end: ".trailing" }))})`)
       if (p.lines) modifiers.push(`.lineLimit(${closed(p.lines, v => { if (typeof v !== "number" || !Number.isInteger(v) || v < 1) throw new SwiftUIError("Text.lines must be a positive integer"); return String(v) })})`)
@@ -248,6 +250,7 @@ export function emitSwiftUIComponent(ir: IRComponent, tokens: TokensDef, compone
     if (node.when) output = `if ${condition(node.when)} {\n${indent(output)}\n}`
     return output
   }
+  const theme = tokens.variants ? "@SwiftUI.Environment(\\.loomTheme) private var loomTheme" : ""
   const properties = ir.params.map(p => `let ${identifier(p.name)}: ${type(p)}`).join("\n")
   const enums = ir.params.filter(p => p.type === "enum").map(p => `${access}enum ${identifier(p.name + "Value")}: Swift.String {\n${p.values!.map((v, i) => `    case v${i} = ${swiftString(v)}`).join("\n")}\n}`).join("\n")
   const args = ir.params.map(p => {
@@ -259,5 +262,5 @@ export function emitSwiftUIComponent(ir: IRComponent, tokens: TokensDef, compone
     return `${identifier(p.name)}: ${p.type === "action" && p.required ? "@escaping " : ""}${type(p)}${fallback}`
   }).join(", ")
   const initializer = `${access}init(${args}) {\n${ir.params.map(p => `    self.${identifier(p.name)} = ${identifier(p.name)}`).join("\n")}\n}`
-  return `${GENERATED_MARK}. Source: ${ir.source.replace(/[\r\n]/g, " ")} (${ir.hash.replace(/[\r\n]/g, " ")}).\nimport SwiftUI\n\n${access}struct ${identifier(ir.name)}: SwiftUI.View {\n${indent([enums, properties, initializer].filter(Boolean).join("\n\n"))}\n\n    ${access}var body: some SwiftUI.View {\n${indent(emit(ir.root), 8)}\n    }\n}\n`
+  return `${GENERATED_MARK}. Source: ${ir.source.replace(/[\r\n]/g, " ")} (${ir.hash.replace(/[\r\n]/g, " ")}).\nimport SwiftUI\n\n${access}struct ${identifier(ir.name)}: SwiftUI.View {\n${indent([enums, theme, properties, initializer].filter(Boolean).join("\n\n"))}\n\n    ${access}var body: some SwiftUI.View {\n${indent(emit(ir.root), 8)}\n    }\n}\n`
 }

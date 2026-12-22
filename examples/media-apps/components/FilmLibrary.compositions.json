@@ -1,0 +1,44 @@
+{
+  "examples": [
+    {
+      "name": "Now showing",
+      "params": {
+        "heading": "Now showing",
+        "films": [
+          {
+            "id": "waterlines",
+            "title": "Waterlines",
+            "channel": "Iustin Minut and Finge Holden",
+            "poster": "/photos/canal.jpg",
+            "duration": "0:08",
+            "movie": "/films/waterlines.mp4"
+          },
+          {
+            "id": "timberline",
+            "title": "Above the timberline",
+            "channel": "Artan and Marcus Ganahl",
+            "poster": "/photos/ridge.jpg",
+            "duration": "0:08",
+            "movie": "/films/timberline.mp4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Mountain shorts",
+      "params": {
+        "heading": "Mountain shorts",
+        "films": [
+          {
+            "id": "timberline",
+            "title": "Above the timberline",
+            "channel": "Artan and Marcus Ganahl",
+            "poster": "/photos/ridge.jpg",
+            "duration": "0:08",
+            "movie": "/films/timberline.mp4"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -14,7 +14,18 @@ export function identifier(value: string): string {
   return `\`${value}\``
 }
 export function symbol(value: string): string {
-  return identifier(value.replace(/[-_]+([a-zA-Z0-9])/g, (_, letter: string) => letter.toUpperCase()))
+  const name = value.replace(/[._-]+([a-zA-Z0-9])/g, (_, letter: string) => letter.toUpperCase())
+  return identifier(/^\d/.test(name) ? "_" + name : name)
+}
+export function spacingSymbol(value: string) {
+  return /^\d+$/.test(value) ? "s" + value : symbol("s." + value)
+}
+export function swiftToken(name: string, prefix: string, runtime: boolean) {
+  const scale = prefix === "LoomTokens.Spacing."
+  const fallback = prefix + (scale ? spacingSymbol(name) : symbol(name))
+  if (!runtime || prefix === ".") return fallback
+  const group = scale ? "spacing" : prefix === "LoomTokens.Radius." ? "radius" : "color"
+  return "loomTheme." + group + "(" + swiftString(name) + ", " + fallback + ")"
 }
 export function uniqueSymbols(names: string[]): void {
   const used = new Set<string>()

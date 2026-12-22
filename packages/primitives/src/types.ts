@@ -75,3 +75,6 @@ export interface PressableProps extends Omit<StackProps, "role"> {
   onPress?: () => void
   disabled?: boolean
 }
+
+export type ViewProps = VStackProps
+export type ButtonProps = PressableProps

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "save-action-react",
+  "type": "registry:file",
+  "title": "Save action for React",
+  "description": "Illustrative source for an existing React target. The parent supplies the localized label and save action. Paths are examples.",
+  "files": [
+    {
+      "path": "examples/react/SaveAction.tsx",
+      "type": "registry:file",
+      "target": "web/src/ui/SaveAction.tsx",
+      "content": "export interface SaveActionProps {\n  label: string\n  disabled?: boolean\n  onSave: () => void\n}\n\nexport function SaveAction({ label, disabled = false, onSave }: SaveActionProps) {\n  return (\n    <button type=\"button\" disabled={disabled} onClick={onSave}>\n      {label}\n    </button>\n  )\n}\n"
+    }
+  ],
+  "meta": {
+    "loom": {
+      "example": true,
+      "id": "cmp_save_action",
+      "version": "1.0.0",
+      "target": "react",
+      "ownership": "copy",
+      "requires": [
+        "React with the automatic JSX runtime"
+      ],
+      "props": {
+        "label": "string",
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "events": {
+        "onSave": "() -> void"
+      },
+      "scenarios": [
+        {
+          "label": "Save",
+          "activate": true,
+          "events": [
+            "onSave"
+          ]
+        },
+        {
+          "label": "Unsave",
+          "disabled": true,
+          "activate": true,
+          "events": []
+        }
+      ]
+    }
+  }
+}

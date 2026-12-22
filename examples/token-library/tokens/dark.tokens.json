@@ -1,0 +1,13 @@
+{
+  "color": {
+    "surface": { "$value": "{palette.ink}", "$description": "Reading card in low light." },
+    "textPrimary": { "$value": "{palette.paper}", "$description": "Titles and body copy." },
+    "text": {
+      "muted": { "$value": "{palette.mist}", "$description": "Supporting copy on the card." }
+    },
+    "action": {
+      "fill": { "$value": "{palette.brand.bright}", "$description": "Primary action and section kicker." },
+      "label": { "$value": "{palette.ink}", "$description": "Text on a filled action." }
+    }
+  }
+}

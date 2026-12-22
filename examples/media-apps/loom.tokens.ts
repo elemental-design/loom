@@ -1,0 +1,61 @@
+export default {
+  seeds: {
+    paper: "#EDE8D9",
+    ink: "#333C32",
+    moss: "#497456",
+    rose: "#A43D4A",
+    lime: "#C4F251",
+    coal: "#191B22",
+    signal: "#FFC166",
+  },
+  colors: {
+    coral: { from: "rose", tone: 40, comment: "Active appreciation icon" },
+    blush: { from: "rose", tone: 96, comment: "Active appreciation surface" },
+    onMarker: { from: "ink", tone: 13, comment: "Text and icons on the marker surface" },
+    marker: { from: "lime", tone: 90, comment: "Contact Sheet navigation accent" },
+    surface: { from: "paper", tone: 98, comment: "Photo feed paper" },
+    textPrimary: { from: "ink", tone: 13, comment: "Primary journal ink" },
+    textMuted: { from: "ink", tone: 38, comment: "Secondary journal text" },
+    accent: { from: "moss", tone: 29, comment: "Journal accent ink" },
+    accentSoft: { from: "moss", tone: 90, comment: "Photo action background" },
+    separator: { from: "paper", tone: 83, comment: "Journal rules" },
+    theater: { from: "coal", tone: 10, comment: "Cinema background" },
+    theaterRaised: { from: "coal", tone: 18, comment: "Film card surface" },
+    onTheater: { from: "paper", tone: 96, comment: "Cinema titles" },
+    slate: { from: "coal", tone: 78, comment: "Cinema metadata" },
+    signal: { from: "signal", tone: 82, comment: "Playback accent" },
+      test: {"from":"lime","tone":68,"comment":"test"}
+},
+  themes: {
+    dark: {
+      colors: {
+        surface: { from: "coal", tone: 10 },
+        textPrimary: { from: "paper", tone: 96 },
+        textMuted: { from: "paper", tone: 74 },
+        accent: { from: "moss", tone: 82 },
+        accentSoft: { from: "moss", tone: 24 },
+        separator: { from: "paper", tone: 30 },
+      },
+    },
+  },
+  collections: {
+    "Photo journal": ["colors.surface", "colors.textPrimary", "colors.coral", "colors.marker", "radius.md", "typography.title"],
+    "Screening room": ["colors.theater", "colors.theaterRaised", "colors.onTheater", "colors.signal", "typography.headline"],
+  },
+  contrast: [
+    ["onMarker", "marker", 4.5],
+    ["textPrimary", "surface", 4.5],
+    ["textMuted", "surface", 4.5],
+    ["onTheater", "theater", 4.5],
+    ["signal", "theaterRaised", 4.5],
+  ],
+  spacing: { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20, 6: 24, 8: 32 },
+  radius: { sm: 4, md: 10, full: 999 },
+  typography: {
+    display: { size: 34, line: 40, weight: 700 },
+    title: { size: 23, line: 30, weight: 600 },
+    headline: { size: 17, line: 22, weight: 600 },
+    body: { size: 15, line: 21, weight: 400 },
+    caption: { size: 12, line: 16, weight: 600 },
+  },
+}

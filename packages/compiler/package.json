@@ -8,7 +8,7 @@
     ".": "./src/index.ts"
   },
   "bin": {
-    "loom": "./src/cli.ts"
+    "loom": "./bin/loom.mjs"
   },
   "dependencies": {
     "@material/material-color-utilities": "^0.4.0",

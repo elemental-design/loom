@@ -140,3 +140,30 @@ export {}
 ```
 
 (`tokens` maps names to themselves; it exists for iteration/docs, components do not need it.)
+
+
+### Token paths and palette interchange
+
+Names are relative to their group. A color role named `text.default` is authored as a quoted key in `loom.tokens.ts`, referenced as `color="text.default"`, and available as `tokens.color["text.default"]`. Its CSS property is `--loom-color-text-default`. Native theme dictionaries preserve the dotted key. SwiftUI emits the member `textDefault`. Each dotted segment starts with a lowercase letter or, after the first segment, can be a numeric step such as `500`. Spacing keys remain positive integers. Ambiguous generated names fail validation.
+
+Run `loom tokens export-colors` to export resolved color roles with their usage descriptions as DTCG color JSON. A role named `text.default` appears under `color → text → default`. A role that also has descendants occupies the group's `$root`. Loom's TS module retains the editable seed and tone recipes. The existing flat palette JSON remains available for runtime lookups. [DTCG groups and root tokens](https://www.designtokens.org/tr/2025.10/format/#root-tokens-in-groups)
+
+Studio's Tokens workspace filters by path within a category or collection. Right-click a row to inspect or edit the token, copy its name or hex value, or show sibling tokens. Inspect a seed to copy colors from its generated ten-step HCT ramp. In a color role, selecting a swatch sets its tone. For roles with declared contrast pairs, Studio can choose the nearest generated swatch that satisfies every pair against the project's saved partner colors. Saving validates the actual requested tone.
+
+### Bulk authoring and DESIGN.md
+
+In a token category, select individual rows or select the visible search results. **Edit selected** shows the current and proposed field for every selected token. Selections persist across filters. **Remove hidden** keeps only visible selections. The edit sheet starts with an empty proposal and lets a designer exclude individual rows. Its change count omits excluded and unchanged values. Color roles support changing the seed or tone, typography supports size, line height and weight, and scalar groups support changing their value. Studio validates the complete proposal, including contrast pairs, before writing one source revision. Undo restores the entire edit. Remote batch commands require the captured revision.
+
+**Export DESIGN.md…** in Tokens and `loom tokens export-design` use the same local exporter. Its alpha-format YAML front matter carries resolved colors, text metrics, spacing and radii. The prose carries authored color guidance and contrast requirements. Dotted keys become YAML subgroups. If a path is both a token and a parent, export reports the conflicting path because DESIGN.md has no group-root token syntax. DTCG export supports this case. DESIGN.md is a snapshot; Loom source retains the editable recipes and regeneration history. [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md)
+
+### Token dependencies in Studio
+
+A seed feeds HCT tonal calculations. A semantic color role selects a seed and tone. Statically resolved style props and rendered fixtures link roles to their owning components, and a contrast pair evaluates two resolved roles. Studio derives those relationships from source. A proposed seed edit evaluates just its dependent roles and checks the affected contrast pairs using saved values for unaffected partners.
+
+Tokens Studio demonstrates how to generate a scale with an executable node graph. Rete offers general dataflow and control flow when an app needs arbitrary user-authored nodes. Loom currently needs a fixed set of typed relationships, so the compiler owns evaluation and the native inspector shows the consequences of a proposed edit. A future recipe editor can expose more operations when the source schema can represent and validate them. [Tokens Studio scale example](https://documentation.tokens.studio/example-graphs/creating-a-simple-color-scale) · [Rete engine](https://retejs.org/docs/concepts/engine/)
+
+In Studio, right-click a token and choose **Show dependencies**, or select
+**Dependencies** in its inspector. Expand a seed’s derived color roles to see
+which components consume each role. Open a component to inspect its matching
+fixture and layer when available. Color roles also link back to their source
+seed. This view follows the current project catalog and requires no graph file.

@@ -4,7 +4,7 @@ import { GenError, kebab, type GenTokens } from "./maps.js"
 
 export const fileName = (c: Pick<IRComponent, "name">): string => `${kebab(c.name)}.tsx`
 
-const tsType = (p: IRParam): string => {
+export const tsType = (p: IRParam): string => {
   switch (p.type) {
     case "string":
     case "icon":

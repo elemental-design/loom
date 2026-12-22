@@ -1,0 +1,22 @@
+{
+  "examples": [
+    {
+      "name": "Waterlines",
+      "params": {
+        "title": "Waterlines",
+        "channel": "Iustin Minut and Finge Holden",
+        "poster": "/photos/canal.jpg",
+        "duration": "0:08"
+      }
+    },
+    {
+      "name": "Above the timberline",
+      "params": {
+        "title": "Above the timberline",
+        "channel": "Artan and Marcus Ganahl",
+        "poster": "/photos/ridge.jpg",
+        "duration": "0:08"
+      }
+    }
+  ]
+}

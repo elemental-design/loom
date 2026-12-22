@@ -38,7 +38,7 @@ export const typographyOf = (theme: Theme, name: string): Theme["typography"][st
 }
 
 export const paddingStyle = (theme: Theme, p: Padding): Style => {
-  if (typeof p === "number") return { padding: spaceOf(theme, p) }
+  if (typeof p === "number" || typeof p === "string") return { padding: spaceOf(theme, p) }
   if (Array.isArray(p)) {
     return { paddingVertical: spaceOf(theme, p[0]), paddingHorizontal: spaceOf(theme, p[1]) }
   }

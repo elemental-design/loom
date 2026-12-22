@@ -4,7 +4,7 @@ import { basename, relative, resolve } from "node:path"
 import { Node, SyntaxKind, type SourceFile } from "ts-morph"
 import type { Diagnostic } from "../diagnostics.js"
 import { loadConfig } from "../config.js"
-import type { IRComponent } from "../ir/types.js"
+import type { IRComponent, PrimitiveName } from "../ir/types.js"
 import { writeJson } from "../ir/write.js"
 import { ExtractError, fail, unwrap } from "./expr.js"
 import { collectHelpers } from "./helpers.js"
@@ -97,9 +97,21 @@ export function extractFile(sf: SourceFile, source: string): FileResult {
       return fail("LOOM104", fn, "component body must be a single return statement")
     }
     const positions = new Map<string, { line: number; col: number }>()
+    const imports = new Map<string, PrimitiveName>()
+    for (const declaration of sf.getImportDeclarations()) {
+      if (declaration.getModuleSpecifierValue() !== "@loom/primitives" || declaration.isTypeOnly()) continue
+      for (const specifier of declaration.getNamedImports()) {
+        const name = specifier.getName()
+        const canonical = name === "View" ? "VStack" : name === "Button" ? "Pressable" : name
+        if (!specifier.isTypeOnly() && ["HStack","VStack","ZStack","Text","Spacer","Divider","Image","Icon","Pressable"].includes(canonical)) {
+          imports.set(specifier.getAliasNode()?.getText() ?? name,canonical as PrimitiveName)
+        }
+      }
+    }
     const root = buildRoot(ret.getExpression() ?? ret, {
       params: new Set(params.map((p) => p.name)),
       call: helpers.call,
+      primitive: tag => imports.get(tag),
       resolveRef: (tag) => resolveRefIn(sf, tag),
       positions,
     })

@@ -1,0 +1,8 @@
+{
+  "spacing": {
+    "card": {
+      "inset": { "$value": "{scale.medium}" },
+      "gap": { "$value": "{scale.small}" }
+    }
+  }
+}

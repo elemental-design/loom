@@ -93,7 +93,7 @@ const need = <T>(v: Value, type: "number" | "string", what: string): T => {
 function propClasses(node: PrimitiveNode, prop: string, v: Value, parent: Axis, t: GenTokens): string[] {
   const what = `${node.type}.${prop}`
   switch (prop) {
-    case "gap": return [gapClass(need<number>(v, "number", what), t)]
+    case "gap": return [gapClass(typeof v === "string" && !/^\d+$/.test(v) ? v : need<number>(v, "number", what), t)]
     case "padding": return paddingClasses(v, t)
     case "width":
     case "height": return sizeClass(v, prop, parent)
@@ -107,7 +107,7 @@ function propClasses(node: PrimitiveNode, prop: string, v: Value, parent: Axis, 
     case "min": return [spacingClass("min-w", v, t), spacingClass("min-h", v, t)]
     case "axis": return v === "vertical" ? ["w-px"] : v === "horizontal" ? ["h-px"] : fail(what, v)
     case "inset": return [spacingClass(staticProp(node, "axis") === "vertical" ? "my" : "mx", v, t)]
-    case "typography": return typographyClasses(v)
+    case "typography": return typographyClasses(v, t.typography, t.library)
     case "lines": return [linesClass(v)]
     case "resizeMode": return [resizeModeClass(v)]
     case "size": return [iconSizeClass(v)]

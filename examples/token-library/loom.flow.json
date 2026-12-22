@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "entry": "reading",
+  "requires": {
+    "cmp_library_card": "1.0.0"
+  },
+  "state": {
+    "saved": false
+  },
+  "screens": [
+    {
+      "id": "reading",
+      "title": "Reading list",
+      "url": "loom://library/reading",
+      "components": [
+        {
+          "id": "story",
+          "type": "cmp_library_card",
+          "fixture": "coast",
+          "bindings": {
+            "saved": "saved"
+          },
+          "actions": {
+            "onSave": {
+              "kind": "toggle",
+              "key": "saved"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

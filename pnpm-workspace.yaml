@@ -4,3 +4,5 @@ packages:
 allowBuilds:
   esbuild: true
   node-sketch-bridge: true
+overrides:
+  "react-figmaapp>react-designapp": file:../react-designapp/packages/react-designapp

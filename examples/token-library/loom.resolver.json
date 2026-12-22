@@ -1,0 +1,28 @@
+{
+  "version": "2025.10",
+  "sets": {
+    "foundation": { "sources": [{ "$ref": "tokens/foundation.tokens.json" }] },
+    "semantic": { "sources": [{ "$ref": "tokens/semantic.tokens.json" }] }
+  },
+  "modifiers": {
+    "brand": {
+      "contexts": { "tide": [], "ember": [{ "$ref": "tokens/brand.tokens.json" }] },
+      "default": "tide"
+    },
+    "mode": {
+      "contexts": { "light": [], "dark": [{ "$ref": "tokens/dark.tokens.json" }] },
+      "default": "light"
+    },
+    "density": {
+      "contexts": { "regular": [], "compact": [{ "$ref": "tokens/compact.tokens.json" }] },
+      "default": "regular"
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/foundation" },
+    { "$ref": "#/sets/semantic" },
+    { "$ref": "#/modifiers/brand" },
+    { "$ref": "#/modifiers/mode" },
+    { "$ref": "#/modifiers/density" }
+  ]
+}
