@@ -25,3 +25,7 @@ Tokens → Theme emitter (T11). RN example (T12). Changes to `docs/spec/`. Fork 
 
 ## Done when
 Acceptance passes, README lists T10 as `done`, commit `T10: repair figma fixtures`.
+
+## Local renderer setup
+
+Keep a built `react-designapp` checkout next to `loom`. Its `packages/react-figmaapp` package exposes the Figma renderer at the package root. The pnpm override resolves its internal workspace dependency to `packages/react-designapp` in that same checkout. The fork declares React as a wildcard peer. Installing the packages as file dependencies lets pnpm bind both to the demo’s React 19 and matching test renderer.

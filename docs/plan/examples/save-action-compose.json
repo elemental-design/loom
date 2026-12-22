@@ -1,0 +1,54 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "save-action-compose",
+  "type": "registry:file",
+  "title": "Save action for Jetpack Compose",
+  "description": "Illustrative source for an existing Jetpack Compose target. The parent supplies the localized label and save action. Paths are examples.",
+  "files": [
+    {
+      "path": "examples/compose/SaveAction.kt",
+      "type": "registry:file",
+      "target": "android/app/src/main/kotlin/example/journal/ui/SaveAction.kt",
+      "content": "package example.journal.ui\n\nimport androidx.compose.material3.Button\nimport androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport androidx.compose.ui.Modifier\n\n@Composable\nfun SaveAction(\n    label: String,\n    onSave: () -> Unit,\n    modifier: Modifier = Modifier,\n    disabled: Boolean = false,\n) {\n    Button(onClick = onSave, modifier = modifier, enabled = !disabled) {\n        Text(text = label)\n    }\n}\n"
+    }
+  ],
+  "meta": {
+    "loom": {
+      "example": true,
+      "id": "cmp_save_action",
+      "version": "1.0.0",
+      "target": "compose",
+      "ownership": "copy",
+      "requires": [
+        "Android Compose enabled",
+        "androidx.compose.material3:material3",
+        "Kotlin package example.journal.ui"
+      ],
+      "props": {
+        "label": "string",
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "events": {
+        "onSave": "() -> void"
+      },
+      "scenarios": [
+        {
+          "label": "Save",
+          "activate": true,
+          "events": [
+            "onSave"
+          ]
+        },
+        {
+          "label": "Unsave",
+          "disabled": true,
+          "activate": true,
+          "events": []
+        }
+      ]
+    }
+  }
+}

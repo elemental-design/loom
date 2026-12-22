@@ -9,6 +9,7 @@ export type Axis = "row" | "column" | "z" | "none"
 // The slice of the RN API the primitives need. react-sketchapp and
 // react-figmaapp export View/Text/Image with this API but no Pressable.
 export interface Host {
+  Icon?: ComponentType<{ name: string; size: number; color: string }>
   View: ComponentType<{
     style?: Style
     children?: ReactNode

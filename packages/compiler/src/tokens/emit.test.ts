@@ -5,7 +5,11 @@ import { join, resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import { buildPalette } from "./palette.js"
 import { emitCss } from "./emit-css.js"
-import { emitJson } from "./emit-json.js"
+import { validateTokens } from "./validate.js"
+import { emitSwiftUITokens } from "../gen-swiftui/emit-tokens.js"
+import { emitDesign } from "./emit-design.js"
+import { emitColorTokens, emitJson } from "./emit-json.js"
+import { emitTheme, nativeTheme } from "./emit-theme.js"
 import { emitTs } from "./emit-ts.js"
 import { buildTokens } from "./build.js"
 import { loadTsModule } from "../config.js"
@@ -48,6 +52,24 @@ describe("emitters", () => {
     expect(json.endsWith("}\n")).toBe(true)
   })
 
+  test("theme.ts matches the native theme for the demo tokens", async () => {
+    const def = await load()
+    const palette = buildPalette(def)
+    const theme = nativeTheme(def, palette)
+    expect(theme.color).toEqual({ ...palette.colors, transparent: "transparent" })
+    expect(theme.typography.body?.fontWeight).toBe(String(def.typography.body!.weight))
+    await expect(emitTheme(def, palette, "000000000000")).toMatchFileSnapshot("__snapshots__/theme.ts.txt")
+  })
+
+  test("preserves authored native font settings", async () => {
+    const def = await load()
+    const caption = { size: 12, line: 16, weight: 500, fontFamily: "Inter", letterSpacing: 0 }
+    const theme = nativeTheme({ ...def, typography: { caption } }, buildPalette(def))
+    expect(theme.typography.caption).toEqual({
+      fontSize: 12, lineHeight: 16, fontWeight: "500", fontFamily: "Inter", letterSpacing: 0,
+    })
+  })
+
   test("tokens.ts has augmentation", async () => {
     const def = await load()
     const ts = emitTs(def, buildPalette(def), "h")
@@ -67,7 +89,7 @@ describe("buildTokens", () => {
     return dir
   }
   const read = (dir: string) =>
-    ["palette.json", "tokens.css", "tokens.ts"].map((f) => readFileSync(join(dir, "generated", f), "utf8"))
+    ["palette.json", "tokens.css", "tokens.ts", "theme.ts"].map((f) => readFileSync(join(dir, "generated", f), "utf8"))
 
   test("deterministic across runs and matches committed output", async () => {
     const dir = scratch()
@@ -76,9 +98,7 @@ describe("buildTokens", () => {
       const first = read(dir)
       await buildTokens(dir)
       expect(read(dir)).toEqual(first)
-      expect(first).toEqual(
-        ["palette.json", "tokens.css", "tokens.ts"].map((f) => readFileSync(join(demo, "generated", f), "utf8")),
-      )
+      expect(first).toEqual(read(demo))
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }
@@ -100,4 +120,30 @@ describe("buildTokens", () => {
       rmSync(dir, { recursive: true, force: true })
     }
   })
+})
+
+test("dotted roles retain source identity across palettes and target names", async () => {
+  const base = await load()
+  const role = { from: "brand.ink", tone: 48, comment: "Journal text" }
+  const def = { ...base, seeds: { ...base.seeds, "brand.ink": "#384ACB" },
+    colors: { ...base.colors, "text.default": role, "text.default.quiet": role, "brand.ink.600": role } }
+  expect(validateTokens(def)).toEqual([])
+  const palette = buildPalette(def)
+  const css = emitCss(def, palette, "test")
+  expect(css).toContain("--loom-color-text-default:")
+  expect(css.match(/--color-loom-brand-ink-600:/g)).toHaveLength(1)
+  expect(css).toContain("--loom-ramp-brand-ink-600:")
+  expect(nativeTheme(def, palette).color).toHaveProperty(["text.default"], palette.colors["text.default"])
+  expect(() => emitDesign("Journal", def)).toThrow("distinct group and token paths")
+  const guide = emitDesign("Journal", { ...def, colors: { "text.default": role }, contrast: [] })
+  expect(guide).toContain('colors:\n  "text":\n    "default": "' + palette.colors["text.default"] + '"')
+  expect(guide).toContain("Journal text")
+  expect(guide).toContain('rounded:\n')
+  const nested = JSON.parse(emitColorTokens(def, palette)).color.text.default
+  expect(nested.$root.$value.hex).toBe(palette.colors["text.default"])
+  expect(nested.quiet.$description).toBe("Journal text")
+  const swift = emitSwiftUITokens(def, {})
+  expect(swift.get("LoomTokens.swift")).toContain('static let `textDefault` = SwiftUI.Color("Loom_text-default"')
+  expect(swift.has("LoomColors.xcassets/Loom_text-default.colorset/Contents.json")).toBe(true)
+  expect(validateTokens({ ...def, colors: { ...def.colors, textDefault: role } })[0]?.message).toContain("collide")
 })

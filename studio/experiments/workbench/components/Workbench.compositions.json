@@ -1,0 +1,44 @@
+{
+  "examples": [
+    {
+      "id": "canvas",
+      "name": "Canvas",
+      "params": {
+        "mode": "Canvas",
+        "desert": false,
+        "credits": false,
+        "phone": false
+      }
+    },
+    {
+      "id": "pages",
+      "name": "Pages",
+      "params": {
+        "mode": "Pages",
+        "desert": false,
+        "credits": false,
+        "phone": false
+      }
+    },
+    {
+      "id": "assets",
+      "name": "Assets",
+      "params": {
+        "mode": "Assets",
+        "desert": false,
+        "credits": false,
+        "phone": false
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Preview",
+      "params": {
+        "mode": "Preview",
+        "desert": false,
+        "credits": false,
+        "phone": false
+      }
+    }
+  ]
+}

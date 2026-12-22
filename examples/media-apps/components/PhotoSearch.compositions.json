@@ -1,0 +1,55 @@
+{
+  "examples": [
+    {
+      "name": "Place results",
+      "params": {
+        "query": "Italy",
+        "group": "Photographs",
+        "rows": [
+          {
+            "id": "canal",
+            "photo": "/photos/canal.jpg",
+            "title": "Canal crossing",
+            "detail": "Venice, Italy"
+          },
+          {
+            "id": "braies",
+            "photo": "/photos/braies.jpg",
+            "title": "The last light",
+            "detail": "Prags, Italy"
+          },
+          {
+            "id": "morning",
+            "photo": "/photos/morning.jpg",
+            "title": "Still water",
+            "detail": "Prags, Italy"
+          }
+        ]
+      }
+    },
+    {
+      "name": "People results",
+      "params": {
+        "query": "Alan",
+        "group": "Photographers",
+        "rows": [
+          {
+            "id": "surf",
+            "photo": "/photos/surf.jpg",
+            "title": "Alan Rodriguez",
+            "detail": "Hanalei, Hawaii"
+          }
+        ]
+      }
+    },
+    {
+      "name": "No matches",
+      "params": {
+        "query": "No matching photographs",
+        "group": "Results",
+        "rows": [],
+        "message": "Try a photographer, place, or title."
+      }
+    }
+  ]
+}

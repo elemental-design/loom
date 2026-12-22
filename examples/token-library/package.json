@@ -1,0 +1,19 @@
+{
+  "name": "loom-token-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tokens": "node ../../packages/compiler/bin/loom.mjs tokens build",
+    "typecheck": "pnpm tokens && tsc --noEmit"
+  },
+  "dependencies": {
+    "@loom/primitives": "workspace:*",
+    "lucide-react": "^1.0.0",
+    "react": "^19.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "typescript": "^5.9.3"
+  }
+}

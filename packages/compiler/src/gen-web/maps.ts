@@ -1,3 +1,5 @@
+import { kebab as tokenKebab } from "../tokens/kebab.js"
+
 export class GenError extends Error {
   constructor(
     message: string,
@@ -10,6 +12,8 @@ export class GenError extends Error {
 export type Axis = "row" | "column" | "z" | "none"
 
 export interface GenTokens {
+  library?: boolean
+  typography?: ReadonlySet<string>
   spacing: Readonly<Record<string, number>>
   radius: ReadonlySet<string>
 }
@@ -23,13 +27,14 @@ const fail = (message: string): never => {
 export const spacingClass = (prefix: string, key: unknown, t: GenTokens): string => {
   const px = Object.hasOwn(t.spacing, String(key)) ? t.spacing[String(key)] : undefined
   if (px === undefined) return fail(`unknown spacing key ${JSON.stringify(key)}`)
+  if (t.library) return `${prefix}-[var(--loom-space-${tokenKebab(String(key))})]`
   return px === Number(key) * 4 ? `${prefix}-${key}` : `${prefix}-[${px}px]`
 }
 
 export const gapClass = (k: unknown, t: GenTokens): string => spacingClass("gap", k, t)
 
 export const paddingClasses = (p: unknown, t: GenTokens): string[] => {
-  if (typeof p === "number") return [spacingClass("p", p, t)]
+  if (typeof p === "number" || typeof p === "string") return [spacingClass("p", p, t)]
   if (Array.isArray(p) && p.length === 2) return [spacingClass("py", p[0], t), spacingClass("px", p[1], t)]
   if (p && typeof p === "object" && !Array.isArray(p)) {
     const o = p as Record<string, unknown>
@@ -96,12 +101,12 @@ export const COLORS: Record<string, string> = {
 
 export const colorClass = (prefix: "bg" | "text", name: unknown): string => {
   if (typeof name !== "string") return fail(`unsupported color value ${JSON.stringify(name)}`)
-  return `${prefix}-${Object.hasOwn(COLORS, name) ? COLORS[name] : `loom-${kebab(name)}`}`
+  return `${prefix}-${Object.hasOwn(COLORS, name) ? COLORS[name] : `loom-${tokenKebab(name)}`}`
 }
 
 export const radiusClass = (name: unknown, t: GenTokens): string => {
   if (typeof name !== "string" || !t.radius.has(name)) return fail(`unknown radius ${JSON.stringify(name)}`)
-  return `rounded-${kebab(name)}`
+  return `rounded-${tokenKebab(name)}`
 }
 
 export const TYPOGRAPHY: Record<string, string[]> = {
@@ -115,9 +120,10 @@ export const TYPOGRAPHY: Record<string, string[]> = {
   caption2: ["text-[11px]", "leading-[13px]"],
 }
 
-export const typographyClasses = (name: unknown): string[] =>
-  typeof name === "string" && Object.hasOwn(TYPOGRAPHY, name)
+export const typographyClasses = (name: unknown, known?: ReadonlySet<string>, library = false): string[] =>
+  !library && typeof name === "string" && Object.hasOwn(TYPOGRAPHY, name)
     ? (TYPOGRAPHY[name] as string[])
+    : typeof name === "string" && known?.has(name) ? [`loom-typography-${tokenKebab(name)}`]
     : fail(`no class mapping for typography ${JSON.stringify(name)}`)
 
 const Z: Record<string, [v: string, h: string]> = {

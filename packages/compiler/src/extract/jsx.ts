@@ -5,6 +5,7 @@ import { fail, toExpr, unwrap, type ExprCtx } from "./expr.js"
 export interface JsxEnv {
   params: Set<string>
   call: ExprCtx["call"]
+  primitive?(tag: string): PrimitiveName | undefined
   resolveRef(tag: string): { ref: string; name: string } | undefined
   /** nodeId → position; attribute positions are keyed `nodeId@propName` */
   positions?: Map<string, { line: number; col: number }>
@@ -86,8 +87,8 @@ function buildElement(el: JsxElement | JsxSelfClosingElement, id: string, vars: 
     for (const a of attrs) if (Node.isJsxAttribute(a)) env.positions.set(`${id}@${a.getNameNode().getText()}`, at(a))
   }
 
-  if (PRIMITIVES.has(tag)) {
-    const type = tag as PrimitiveName
+  const type = env.primitive?.(tag) ?? (PRIMITIVES.has(tag) ? tag as PrimitiveName : undefined)
+  if (type) {
     if (type === "Text") {
       const content = foldText(children, ctx)
       if (content) props.content = content

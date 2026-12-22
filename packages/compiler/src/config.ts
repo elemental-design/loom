@@ -3,9 +3,14 @@ import { resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 import { tsImport } from "tsx/esm/api"
 import type { SwiftUIOptions } from "./gen-swiftui/options.js"
+import type { LibraryOptions } from "./tokens/library.js"
 
 export interface LoomConfig {
   tokens: string
+  experiments?: {
+    tokenStudio?: boolean | LibraryOptions
+    designReview?: boolean | { brief?: string; flow?: string; primary?: string }
+  }
   components: string
   out: { generated: string; ir: string; web: string }
   web: { cnImport: string; componentDir: string }

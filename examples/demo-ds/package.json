@@ -15,7 +15,7 @@
     "lucide-react": "^1.0.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "react-figmaapp": "file:../../../react-sketchapp2/packages/react-designapp",
+    "react-figmaapp": "file:../../../react-designapp/packages/react-figmaapp",
     "react-test-renderer": "^19.3.0"
   },
   "devDependencies": {

@@ -11,7 +11,7 @@ const fakeHost = {
 }
 
 const KEYS = [
-  "HStack", "VStack", "ZStack", "Spacer", "Divider", "Text", "Image", "Icon", "Pressable",
+  "HStack", "VStack", "ZStack", "Spacer", "Divider", "Text", "Image", "Icon", "Pressable", "View", "Button",
 ]
 
 test("rn entry", async () => {

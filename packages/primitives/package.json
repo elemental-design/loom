@@ -17,12 +17,16 @@
   },
   "peerDependencies": {
     "lucide-react": "^1.0.0",
+    "lucide-react-native": "^1.0.0",
     "react": "^19.0.0",
     "react-figmaapp": "*",
     "react-native": "*",
     "react-sketchapp": "*"
   },
   "peerDependenciesMeta": {
+    "lucide-react-native": {
+      "optional": true
+    },
     "react-native": {
       "optional": true
     },
@@ -43,7 +47,7 @@
     "@types/react-dom": "^19.3.0",
     "react": "^19.2.3",
     "react-dom": "^19.3.0",
-    "react-figmaapp": "file:../../../react-sketchapp2/packages/react-designapp",
+    "react-figmaapp": "file:../../../react-designapp/packages/react-figmaapp",
     "react-test-renderer": "^19.3.0",
     "typescript": "^5.9.3",
     "vitest": "^4.0.3"

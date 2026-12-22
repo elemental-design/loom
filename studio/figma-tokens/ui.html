@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 20px; font: 12px/1.5 Inter, system-ui, sans-serif; color: var(--figma-color-text); background: var(--figma-color-bg) }
+  header, nav, footer, label { display: flex; align-items: center; gap: 8px }
+  header { justify-content: space-between; margin-bottom: 14px }
+  h1 { margin: 0; font-size: 15px; letter-spacing: -.3px }
+  small, p { color: var(--figma-color-text-secondary) }
+  p { margin: 8px 0 }
+  nav { padding: 3px; border-radius: 7px; background: var(--figma-color-bg-secondary) }
+  button, select, textarea { font: inherit; color: inherit; border: 1px solid var(--figma-color-border); background: var(--figma-color-bg); padding: 7px 10px; border-radius: 5px }
+  button { font-weight: 550; cursor: pointer }
+  button:disabled { opacity: .48; cursor: default }
+  nav button { flex: 1; background: transparent; border: 0 }
+  nav button[aria-pressed=true] { background: var(--figma-color-bg); box-shadow: 0 1px 3px #0001 }
+  button.primary { color: white; background: #6543cb; border-color: #6543cb }
+  main { height: 445px; padding-top: 12px; display: flex; flex-direction: column; gap: 10px }
+  section { display: grid; gap: 8px; min-width: 0 }
+  select { min-width: 0; max-width: 260px }
+  #styleSettings { display: grid; gap: 6px }
+  #plan:has(#styleSettings:not([hidden])) textarea { height: 55px }
+  textarea { width: 100%; height: 104px; resize: none; font: 11px/1.5 ui-monospace, monospace }
+  label { justify-content: space-between }
+  label select { max-width: 62% }
+  output { white-space: pre-wrap; overflow-wrap: anywhere; display: block; flex: 1; overflow-y: auto; padding: 12px; border-radius: 6px; background: var(--figma-color-bg-secondary) }
+  output.error { color: var(--figma-color-text-danger) }
+  footer { justify-content: end }
+  [hidden] { display: none !important }
+</style>
+<header><h1>Loom Tokens</h1><small>Local file only</small></header>
+<nav><button id="incoming" aria-pressed="true">Loom to Figma</button><button id="outgoing" aria-pressed="false">Figma to Loom</button><button id="binding" aria-pressed="false">Bind layers</button></nav>
+<main>
+<section id="plan">
+  <label>Apply as<select id="kind"><option value="variables">Variables in all modes</option><option value="styles">Text and shadow styles</option></select></label>
+  <input id="file" type="file" accept=".json,application/json">
+  <textarea id="data" aria-label="Figma plan JSON" placeholder="Choose a loom.figma.json file or paste its contents." spellcheck="false"></textarea>
+  <div id="styleSettings" hidden>
+    <label>Snapshot mode<select id="styleMode"></select></label>
+    <label>Map system-ui to<input id="family" placeholder="Installed family name" autocomplete="off"></label>
+    <small>Styles use resolved values in this mode. They won’t follow later variable changes.</small>
+  </div>
+</section>
+<section id="local" hidden>
+  <p>Export a local collection as a DTCG resolver. Modes stay separate. Check the report for any variables without a portable equivalent.</p>
+  <label>Collection<select id="collections"></select></label>
+  <label>Untagged floats<select id="floats"><option value="number">Unitless numbers</option><option value="dimension">Pixel dimensions</option></select></label>
+</section>
+<section id="selection" hidden>
+  <p>Select layers in Figma, then preview how the variable will be bound to them.</p>
+  <label>Property<select id="target"><option value="fills">Fill</option><option value="strokes">Stroke</option><option value="padding">All padding</option><option value="itemSpacing">Item spacing</option><option value="cornerRadius">Corner radius</option></select></label>
+  <label>Variable<select id="variable"></select></label>
+</section>
+<output id="report" aria-live="polite">A preview lists additions, updates and retained variables before anything is written.</output>
+<footer>
+  <button id="download" hidden>Save resolver</button>
+  <button id="export" hidden class="primary">Read variables</button>
+  <button id="preview">Preview</button>
+  <button id="apply" class="primary" disabled>Apply variables</button>
+</footer>
+</main>
+<script>
+  const el = id => document.getElementById(id)
+  const report = el("report")
+  let exportText, approved = false, bind = false, choices = []
+  function reset() {
+    approved = false
+    exportText = undefined
+    el("apply").disabled = true
+    el("download").hidden = true
+    report.className = ""
+    report.textContent = ""
+  }
+  function busy(value) {
+    document.querySelectorAll("button,select,input,textarea").forEach(control => control.disabled = value)
+    el("apply").disabled = value || !approved
+  }
+  function send(op, data = {}) {
+    reset()
+    busy(true)
+    report.textContent = "Reading local data…"
+    parent.postMessage({pluginMessage: { op, ...data }}, "*")
+  }
+  function selectionOptions() {
+    reset()
+    const kind = ["fills","strokes"].includes(el("target").value) ? "COLOR" : "FLOAT"
+    const items = choices.filter(c => c.type === kind)
+    el("variable").replaceChildren(...items.map(c => new Option(c.name, c.id)))
+    if (!items.length) report.textContent = "No compatible local variables."
+  }
+  function updatePlan() {
+    reset()
+    const style = el("kind").value === "styles"
+    el("styleSettings").hidden = !style
+    el("apply").textContent = style ? "Apply styles" : "Apply variables"
+    if (!style) return
+    let modes = []
+    try { modes = JSON.parse(el("data").value).modes || [] } catch {}
+    el("styleMode").replaceChildren(...(Array.isArray(modes) ? modes : []).map((v,i) => new Option(v?.name, i)))
+  }
+  el("kind").onchange = updatePlan
+  el("styleMode").onchange = el("family").oninput = reset
+  function mode(local, selection = false) {
+    reset()
+    bind = selection
+    el("incoming").setAttribute("aria-pressed", String(!local && !bind))
+    el("outgoing").setAttribute("aria-pressed", String(local))
+    el("binding").setAttribute("aria-pressed", String(bind))
+    el("plan").hidden = local || bind
+    el("selection").hidden = !bind
+    el("apply").textContent = bind ? "Bind selection" : "Apply variables"
+    for (const id of ["apply", "preview"]) el(id).hidden = local
+    for (const id of ["local", "export"]) el(id).hidden = !local
+    if (!local && !bind) updatePlan()
+    if (local) send("list")
+    if (bind) send("variables")
+  }
+  el("incoming").onclick = () => mode(false)
+  el("outgoing").onclick = () => mode(true)
+  el("binding").onclick = () => mode(false, true)
+  el("target").onchange = selectionOptions
+  el("variable").onchange = reset
+  el("file").onchange = async event => {
+    reset()
+    const file = event.target.files[0]
+    if (file) { el("data").value = await file.text(); updatePlan() }
+  }
+  el("data").oninput = updatePlan
+  el("collections").onchange = el("floats").onchange = reset
+  el("preview").onclick = () => {
+    if (bind) send("bind", {target: el("target").value, id: el("variable").value})
+    else if (el("kind").value === "styles")
+      send("styles", {data: el("data").value, mode: el("styleMode").selectedIndex, font: el("family").value.trim()})
+    else send("preview", {data: el("data").value})
+  }
+  el("apply").onclick = () => { if (approved) send(bind ? "confirm" : el("kind").value === "styles" ? "applyStyles" : "apply") }
+  el("export").onclick = () => send("export", { id: el("collections").value, floats: el("floats").value })
+  el("download").onclick = () => {
+    if (!exportText) return
+    const a = document.createElement("a")
+    a.href = URL.createObjectURL(new Blob([exportText], { type: "application/json" }))
+    a.download = "figma.resolver.json"
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 500)
+  }
+  window.onmessage = ({ data, source }) => {
+    if (source !== parent || !data.pluginMessage) return
+    const { op, collections, review, result, message } = data.pluginMessage
+    reset()
+    if (op === "error") {
+      report.className = "error"
+      report.textContent = message
+    } else if (op === "variables") {
+      choices = data.pluginMessage.choices
+      selectionOptions()
+    } else if (op === "bind" || op === "bound") {
+      const detail = data.pluginMessage.detail
+      approved = op === "bind" && detail.count > 0
+      report.textContent = [(op === "bound" ? "Bound " : "Preview   ") + detail.name, detail.count + " changed bindings",
+        ...detail.layers.map(r => [r.layer, r.field, r.previous ? "replaces " + r.previous : ""].filter(Boolean).join(" · "))].join("\n")
+    } else if (op === "list") {
+      el("collections").replaceChildren(...collections.map(c => new Option(c.name, c.id)))
+      report.textContent = collections.length ? "Select a collection and read its variables." : "This file has no local variable collections."
+    } else if (op === "export") {
+      exportText = JSON.stringify(result.resolver, null, 2) + "\n"
+      el("download").hidden = false
+      report.textContent = [result.count + " tokens ready to save.", ...result.issues.map(i => "Skipped " + i.name + " · " + i.reason)].join("\n")
+    } else if (op === "styles" || op === "styled") {
+      approved = op === "styles" && Boolean(review.created.length || review.updated.length)
+      report.textContent = [(op === "styles" ? "Preview   " : "Applied   ") + review.prefix, review.unchanged.length + " unchanged",
+        ...review.fonts.map(f => "Font   " + f.family + " " + f.style),
+        ...review.created.map(n => "Create   " + n), ...review.updated.map(n => "Update   " + n),
+        ...review.issues.map(n => "Skipped   " + n)].join("\n")
+    } else if (review) {
+      approved = op === "preview" && Boolean(review.created.length || review.updated.length || review.addedModes.length)
+      const title = op === "applied" ? "Applied to " : review.newCollection ? "New collection   " : "Update collection   "
+      const lines = [title + review.collection, review.unchanged.length + " unchanged"]
+      for (const label of ["addedModes","created","updated","retained","styles"]) {
+        const items = review[label]
+        if (items.length) lines.push("\n" + (label === "styles" ? "Styles for manual review" : label === "addedModes" ? "New modes" : label) + "  (" + items.length + ")", ...items)
+      }
+      if (review.issues.length) lines.push("\nMapping notes", ...review.issues.map(i => i.path + " · " + i.reason))
+      report.textContent = lines.join("\n")
+    }
+    busy(false)
+  }
+</script>
+</html>

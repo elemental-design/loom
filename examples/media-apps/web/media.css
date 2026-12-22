@@ -1,0 +1,132 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--loom-color-surface);
+  color: var(--loom-color-text-primary);
+  font: 16px/1.45 "Helvetica Neue", sans-serif;
+}
+body.cutroom {
+  background: var(--loom-color-theater);
+  color: var(--loom-color-on-theater);
+  color-scheme: dark;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+.edition {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1rem max(5vw, calc((100vw - 1050px) / 2));
+  border-bottom: 1px solid var(--loom-color-separator);
+}
+.edition a {
+  color: inherit;
+  text-decoration: none;
+}
+.edition a[aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+main {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: clamp(1.25rem, 5vw, 4rem) max(20px, 3vw);
+}
+h1 {
+  font: 500 clamp(3rem, 6vw, 5rem) / 0.96 Georgia, serif;
+  letter-spacing: -0.06em;
+  margin: 0 0 1.5rem;
+}
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.tabs button,
+dialog button {
+  border: 1px solid currentColor;
+  padding: 0.45rem 0.95rem;
+  border-radius: 2rem;
+  background: transparent;
+  color: inherit;
+}
+.cinema header,
+dialog header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cinema h1 {
+  font: 800 clamp(3.5rem, 7vw, 6rem) / 0.95 "Helvetica Neue", sans-serif;
+  letter-spacing: -0.075em;
+}
+.cinema input {
+  background: var(--loom-color-theater-raised);
+  border: 1px solid var(--loom-color-slate);
+  padding: 0.6rem 1rem;
+  color: inherit;
+  border-radius: 0.4rem;
+  width: min(100%, 20rem);
+}
+.cinema .tabs {
+  margin: 1rem 0 1.5rem;
+}
+.cinema .tabs button[aria-pressed="true"] {
+  background: var(--loom-color-signal);
+  color: var(--loom-color-theater);
+}
+.films {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.25rem;
+}
+dialog {
+  background: var(--loom-color-theater);
+  color: var(--loom-color-on-theater);
+  border: 1px solid var(--loom-color-slate);
+  border-radius: 0.7rem;
+  width: min(54rem, 95vw);
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.8);
+}
+dialog video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: black;
+}
+dialog form {
+  max-width: 36rem;
+  margin: auto;
+  padding: 1rem;
+}
+dialog label {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+}
+dialog form input {
+  padding: 0.55rem;
+  font: inherit;
+  width: 100%;
+}
+dialog form button[type="submit"] {
+  margin-top: 0.75rem;
+}

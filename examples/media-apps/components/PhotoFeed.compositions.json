@@ -1,0 +1,195 @@
+{
+  "examples": [
+    {
+      "name": "Field journal",
+      "params": {
+        "heading": "Field journal",
+        "section": "Journal",
+        "posts": [
+          {
+            "id": "surf",
+            "title": "Blue interval",
+            "author": "Alan Rodriguez",
+            "place": "Hanalei, Hawaii",
+            "photo": "/photos/surf.jpg",
+            "caption": "Two surfers cut across a breaking Pacific wave."
+          },
+          {
+            "id": "dunes",
+            "title": "Dune study",
+            "author": "Fernando Paredes Murillo",
+            "place": "Merzouga, Morocco",
+            "photo": "/photos/dunes.jpg",
+            "caption": "A trail of footsteps follows the crest of a rust-colored dune."
+          },
+          {
+            "id": "canal",
+            "title": "Canal crossing",
+            "author": "Iustin Minut",
+            "place": "Venice, Italy",
+            "photo": "/photos/canal.jpg",
+            "caption": "Boats gather along the canal between rows of sunlit palazzi."
+          },
+          {
+            "id": "braies",
+            "title": "The last light",
+            "author": "Finge Holden",
+            "place": "Prags, Italy",
+            "photo": "/photos/braies.jpg",
+            "caption": "The last light reaches the turquoise water of Lago di Braies."
+          },
+          {
+            "id": "taxi",
+            "title": "Sixth Avenue",
+            "author": "Fabien Bazanegue",
+            "place": "New York, USA",
+            "photo": "/photos/taxi.jpg",
+            "caption": "A yellow cab streaks past the buildings on Sixth Avenue."
+          },
+          {
+            "id": "ridge",
+            "title": "Above the tree line",
+            "author": "Artan",
+            "place": "Riederalp, Switzerland",
+            "photo": "/photos/ridge.jpg",
+            "caption": "A steep stand of pines gives way to the high ridgeline."
+          },
+          {
+            "id": "morning",
+            "title": "Still water",
+            "author": "Marcus Ganahl",
+            "place": "Prags, Italy",
+            "photo": "/photos/morning.jpg",
+            "caption": "Tree silhouettes trace the shore in the stillness of the morning."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Following",
+      "params": {
+        "heading": "Following",
+        "section": "Journal",
+        "posts": [
+          {
+            "id": "canal",
+            "title": "Canal crossing",
+            "author": "Iustin Minut",
+            "place": "Venice, Italy",
+            "photo": "/photos/canal.jpg",
+            "caption": "Boats gather along the canal between rows of sunlit palazzi."
+          },
+          {
+            "id": "surf",
+            "title": "Blue interval",
+            "author": "Alan Rodriguez",
+            "place": "Hanalei, Hawaii",
+            "photo": "/photos/surf.jpg",
+            "caption": "Two surfers cut across a breaking Pacific wave."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Alpine dispatch",
+      "params": {
+        "heading": "Alpine dispatch",
+        "section": "Collection",
+        "posts": [
+          {
+            "id": "braies",
+            "title": "The last light",
+            "author": "Finge Holden",
+            "place": "Prags, Italy",
+            "photo": "/photos/braies.jpg",
+            "caption": "The last light reaches the turquoise water of Lago di Braies."
+          },
+          {
+            "id": "ridge",
+            "title": "Above the tree line",
+            "author": "Artan",
+            "place": "Riederalp, Switzerland",
+            "photo": "/photos/ridge.jpg",
+            "caption": "A steep stand of pines gives way to the high ridgeline."
+          },
+          {
+            "id": "morning",
+            "title": "Still water",
+            "author": "Marcus Ganahl",
+            "place": "Prags, Italy",
+            "photo": "/photos/morning.jpg",
+            "caption": "Tree silhouettes trace the shore in the stillness of the morning."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Saved",
+      "params": {
+        "heading": "Saved",
+        "section": "Library",
+        "posts": [
+          {
+            "id": "dunes",
+            "title": "Dune study",
+            "author": "Fernando Paredes Murillo",
+            "place": "Merzouga, Morocco",
+            "photo": "/photos/dunes.jpg",
+            "caption": "A trail of footsteps follows the crest of a rust-colored dune."
+          },
+          {
+            "id": "braies",
+            "title": "The last light",
+            "author": "Finge Holden",
+            "place": "Prags, Italy",
+            "photo": "/photos/braies.jpg",
+            "caption": "The last light reaches the turquoise water of Lago di Braies."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Liked",
+      "params": {
+        "heading": "Liked",
+        "section": "Library",
+        "posts": [
+          {
+            "id": "surf",
+            "title": "Blue interval",
+            "author": "Alan Rodriguez",
+            "place": "Hanalei, Hawaii",
+            "photo": "/photos/surf.jpg",
+            "caption": "Two surfers cut across a breaking Pacific wave."
+          }
+        ]
+      }
+    },
+    {
+      "name": "Your photographs",
+      "params": {
+        "heading": "Your photographs",
+        "section": "Library",
+        "posts": [],
+        "emptyMessage": "Published photographs will appear here."
+      }
+    },
+    {
+      "name": "Alan Rodriguez",
+      "params": {
+        "heading": "Alan Rodriguez",
+        "section": "Photographer",
+        "posts": [
+          {
+            "id": "surf",
+            "title": "Blue interval",
+            "author": "Alan Rodriguez",
+            "place": "Hanalei, Hawaii",
+            "photo": "/photos/surf.jpg",
+            "caption": "Two surfers cut across a breaking Pacific wave."
+          }
+        ]
+      }
+    }
+  ]
+}

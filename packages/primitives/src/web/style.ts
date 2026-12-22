@@ -12,15 +12,15 @@ import type {
 } from "../types.js"
 import type { Axis } from "./axis-context.js"
 
-export const kebab = (s: string): string => s.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()
+export const kebab = (s: string): string => s.replaceAll(".", "-").replace(/[A-Z]/g, c => "-" + c.toLowerCase())
 
-export const spacingVar = (k: SpacingKey): string => `var(--loom-space-${k})`
+export const spacingVar = (k: SpacingKey): string => `var(--loom-space-${kebab(String(k))})`
 export const colorVar = (name: ColorName): string =>
   name === "transparent" ? "transparent" : `var(--loom-color-${kebab(name)})`
 export const radiusVar = (name: RadiusName): string => `var(--loom-radius-${kebab(name)})`
 
 export const paddingStyle = (p: Padding): CSSProperties => {
-  if (typeof p === "number") return { padding: spacingVar(p) }
+  if (typeof p === "number" || typeof p === "string") return { padding: spacingVar(p) }
   if (Array.isArray(p)) return { padding: `${spacingVar(p[0])} ${spacingVar(p[1])}` }
   const side = (k: SpacingKey | undefined): string => (k === undefined ? "0" : spacingVar(k))
   return { padding: `${side(p.top)} ${side(p.right)} ${side(p.bottom)} ${side(p.left)}` }

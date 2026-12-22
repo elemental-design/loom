@@ -1,0 +1,85 @@
+{
+  "palette": {
+    "$type": "color",
+    "$description": "Unbound paint values for brand and appearance.",
+    "paper": { "$value": { "colorSpace": "srgb", "components": [1, 0.99, 0.965] } },
+    "ink": { "$value": { "colorSpace": "srgb", "components": [0.06, 0.11, 0.14] } },
+    "slate": { "$value": { "colorSpace": "srgb", "components": [0.31, 0.36, 0.37] } },
+    "mist": { "$value": { "colorSpace": "srgb", "components": [0.72, 0.77, 0.78] } },
+    "brand": {
+      "strong": { "$value": { "colorSpace": "srgb", "components": [0, 0.33, 0.34] } },
+      "bright": { "$value": { "colorSpace": "srgb", "components": [0.37, 0.91, 0.81] } }
+    }
+  },
+  "scale": {
+    "$type": "dimension",
+    "small": { "$value": { "value": 8, "unit": "px" } },
+    "medium": { "$value": { "value": 1, "unit": "rem" } },
+    "large": { "$value": { "value": 24, "unit": "px" } }
+  },
+  "effects": {
+    "banner": {
+      "$type": "gradient",
+      "$description": "Stops for the feature story background. Choose a direction on the consuming layer.",
+      "$value": [
+        { "color": "{palette.ink}", "position": 0 },
+        { "color": "{palette.brand.strong}", "position": 0.45 },
+        { "color": "{palette.brand.bright}", "position": 1 }
+      ]
+    },
+    "floating": {
+      "$type": "shadow",
+      "$description": "Floating story card above the page.",
+      "$value": [
+        {
+          "color": { "colorSpace": "srgb", "components": [0.02, 0.1, 0.12], "alpha": 0.17 },
+          "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 6, "unit": "px" },
+          "blur": { "value": 18, "unit": "px" }, "spread": { "value": 2, "unit": "px" }
+        },
+        {
+          "color": { "colorSpace": "srgb", "components": [0.02, 0.1, 0.12], "alpha": 0.11 },
+          "offsetX": { "value": 0, "unit": "px" }, "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 4, "unit": "px" }, "spread": { "value": 0, "unit": "px" }
+        }
+      ]
+    },
+    "dash": {
+      "$type": "strokeStyle",
+      "$value": { "dashArray": [ "{scale.small}", { "value": 6, "unit": "px" } ], "lineCap": "round" }
+    },
+    "dropZone": {
+      "$type": "border",
+      "$value": { "style": "{effects.dash}", "width": { "value": 2, "unit": "px" }, "color": "{palette.brand.strong}" }
+    }
+  },
+  "typeface": {
+    "reading": { "$type": "fontFamily", "$value": "system-ui" },
+    "regular": { "$type": "fontWeight", "$value": 400 }
+  },
+  "adjustments": {
+    "hover": { "$type": "number", "$value": 0.12 }
+  },
+  "states": {
+    "$type": "color",
+    "hover": {
+      "$value": "{palette.brand.strong}",
+      "$extensions": { "studio.tokens": { "modify": { "type": "lighten", "space": "p3", "value": "{adjustments.hover}" } } }
+    },
+    "pressed": {
+      "$value": "{palette.brand.strong}",
+      "$extensions": { "studio.tokens": { "modify": { "type": "darken", "space": "lch", "value": 0.22 } } }
+    },
+    "midpoint": {
+      "$value": "{states.hover}",
+      "$extensions": { "studio.tokens": { "modify": { "type": "mix", "space": "srgb", "color": "{states.pressed}", "value": 0.5 } } }
+    }
+  },
+  "motion": {
+    "short": { "$type": "duration", "$value": { "value": 150, "unit": "ms" } },
+    "ease": { "$type": "cubicBezier", "$value": [0.2, 0, 0, 1] },
+    "enter": {
+      "$type": "transition",
+      "$value": { "duration": "{motion.short}", "timingFunction": "{motion.ease}", "delay": { "value": 0, "unit": "ms" } }
+    }
+  }
+}

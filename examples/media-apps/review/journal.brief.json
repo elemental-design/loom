@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "goal": "Keep a saved photograph available in the journal and on Saved until the reader removes it. Likes are independent.",
+  "entry": "feed",
+  "initial": {
+    "bookmarked": false,
+    "liked": false
+  },
+  "background": "surface",
+  "screens": {
+    "feed": [
+      {
+        "id": "navigation",
+        "type": "cmp_journal_bar",
+        "actions": {
+          "onOpen": {
+            "screen": "saved",
+            "label": "Saved"
+          }
+        }
+      },
+      {
+        "id": "canal",
+        "type": "cmp_photo_post",
+        "fixture": "canal",
+        "actions": {
+          "onLike": {
+            "toggle": "liked",
+            "labels": [
+              "Like",
+              "Unlike"
+            ]
+          },
+          "onSave": {
+            "toggle": "bookmarked",
+            "labels": [
+              "Save",
+              "Unsave"
+            ]
+          },
+          "onCreator": {
+            "screen": "creator",
+            "label": "Iustin Minut"
+          }
+        }
+      }
+    ],
+    "saved": [
+      {
+        "id": "navigation",
+        "type": "cmp_journal_bar",
+        "actions": {
+          "onOpen": {
+            "screen": "feed",
+            "label": "Journal"
+          }
+        }
+      },
+      {
+        "id": "canal",
+        "type": "cmp_photo_post",
+        "fixture": "canal",
+        "actions": {
+          "onLike": {
+            "toggle": "liked",
+            "labels": [
+              "Like",
+              "Unlike"
+            ]
+          },
+          "onSave": {
+            "toggle": "bookmarked",
+            "labels": [
+              "Save",
+              "Unsave"
+            ]
+          },
+          "onCreator": {
+            "screen": "creator",
+            "label": "Iustin Minut"
+          }
+        },
+        "visibleWhen": "bookmarked"
+      }
+    ],
+    "creator": [
+      {
+        "id": "navigation",
+        "type": "cmp_journal_bar",
+        "actions": {
+          "onOpen": {
+            "screen": "feed",
+            "label": "Journal"
+          }
+        }
+      },
+      {
+        "id": "tile",
+        "type": "cmp_photo_tile",
+        "matches": {
+          "component": "cmp_photo_post",
+          "fixture": "canal",
+          "fields": [
+            "title",
+            "author",
+            "photo",
+            "caption"
+          ]
+        },
+        "actions": {
+          "onOpen": {
+            "screen": "feed",
+            "label": "Canal crossing"
+          }
+        }
+      }
+    ]
+  },
+  "review": {
+    "goal": "Let the photograph lead. Keep the title, caption and credit readable and easy to tell apart.",
+    "variables": [
+      "image crop",
+      "reading order",
+      "title typography",
+      "placement of photo actions"
+    ],
+    "directions": [
+      "Photo beside the headline and caption",
+      "Full-bleed photograph with text over a scrim",
+      "Heading above a wide photographic print"
+    ],
+    "reviewQuestion": "Which layout lets you see the boats, read the caption and find Save most easily?",
+    "scope": "Photo journal. Record a preference with a reason and the width where it applies."
+  }
+}

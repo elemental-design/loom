@@ -1,5 +1,5 @@
-import { resolve } from "node:path"
-import { loadConfig, loadTsModule } from "../config.js"
+import { loadConfig } from "../config.js"
+import { loadProjectTokens } from "../tokens/project.js"
 import type { TokensDef } from "../tokens/define.js"
 
 export interface Vocab {
@@ -20,5 +20,5 @@ export function vocabFromDef(def: TokensDef): Vocab {
 
 export async function loadVocab(cwd: string): Promise<Vocab> {
   const config = await loadConfig(cwd)
-  return vocabFromDef(await loadTsModule<TokensDef>(resolve(cwd, config.tokens)))
+  return vocabFromDef((await loadProjectTokens(cwd, config)).def)
 }

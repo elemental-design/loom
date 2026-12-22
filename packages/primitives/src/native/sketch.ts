@@ -8,3 +8,5 @@ import { createPrimitives } from "./create.js"
 export const {
   ThemeProvider, HStack, VStack, ZStack, Spacer, Divider, Text, Image, Icon, Pressable,
 } = createPrimitives(S as unknown as import("./host.js").Host)
+
+export { VStack as View, Pressable as Button }

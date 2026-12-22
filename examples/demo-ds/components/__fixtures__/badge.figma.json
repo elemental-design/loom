@@ -168,15 +168,15 @@
                     "scrollBehavior": "SCROLLS",
                     "blendMode": "PASS_THROUGH",
                     "absoluteBoundingBox": {
-                      "x": 2,
+                      "x": 0,
                       "y": 3,
-                      "width": 16,
+                      "width": 19,
                       "height": 13
                     },
                     "absoluteRenderBounds": {
-                      "x": 2,
+                      "x": 0,
                       "y": 3,
-                      "width": 16,
+                      "width": 19,
                       "height": 13
                     },
                     "constraints": {
@@ -187,7 +187,7 @@
                       [
                         1,
                         0,
-                        2
+                        0
                       ],
                       [
                         0,
@@ -195,12 +195,12 @@
                         3
                       ]
                     ],
-                    "x": 2,
+                    "x": 0,
                     "y": 3,
-                    "width": 16,
+                    "width": 19,
                     "height": 13,
                     "size": {
-                      "x": 16,
+                      "x": 19,
                       "y": 13
                     },
                     "fills": [

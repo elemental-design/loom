@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loom component graph</title>
+<style>
+html,body,canvas { margin:0; width:100%; height:100%; display:block; background:#16181e; color:#e6e8ef }
+output { position:absolute; bottom:1rem; left:1rem; font:14px system-ui; pointer-events:none }
+</style>
+<canvas aria-label="Component hierarchy"></canvas><output role="status"></output>
+<script type="module">
+import init, { WebGraph } from './pkg/loom_graph.js';
+const status = document.querySelector('output');
+try {
+  await init();
+  const response = await fetch('./composition.json');
+  if (!response.ok) throw new Error('Could not load the composition');
+  const documentSource = await response.json();
+  // The sample is a local draft. Studio routes these commands to source edits.
+  const layer = path => path.split('.').slice(1).reduce((n, i) => n.children[i], documentSource.scene);
+  let graph;
+  async function show() {
+    graph = await WebGraph.start(document.querySelector('canvas'), JSON.stringify(documentSource), json => {
+      const command = JSON.parse(json);
+      if (command.kind === 'inspect') {
+        const node = layer(command.path);
+        status.textContent = [node.display ?? node.type, node.owner, command.path].join(' · ');
+        return;
+      }
+      const parent = layer(command.parent);
+      let message;
+      if (command.kind === 'reorder') {
+        const [node] = parent.children.splice(command.from, 1);
+        parent.children.splice(command.to, 0, node);
+        documentSource.focus = command.parent;
+        message = 'Moved ' + (node.display ?? node.type) + ' to position ' + (command.to + 1);
+      } else {
+        const path = command.source.split('.');
+        const index = Number(path.pop());
+        const [node] = layer(path.join('.')).children.splice(index, 1);
+        (parent.children ??= []).push(node);
+        message = 'Moved ' + (node.display ?? node.type) + ' into ' + (parent.display ?? parent.type);
+      }
+      // Return from the Rust UI callback before starting the next frame.
+      setTimeout(async () => {
+        graph.destroy();
+        graph.free();
+        await show();
+        status.textContent = message;
+      });
+    });
+  }
+  await show();
+} catch (error) { status.textContent = String(error); }
+</script>
+</html>

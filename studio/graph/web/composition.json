@@ -1,0 +1,13 @@
+{
+  "title": "PhotoFeed / Gallery",
+  "component": "PhotoCard",
+  "scene": {
+    "type": "VStack", "display": "PhotoCard", "owner": "PhotoCard",
+    "children": [
+      {"type":"HStack","display":"Byline","owner":"PhotoCard","insertionAnchor":"byline","children":[{"type":"Image","display":"Avatar","owner":"PhotoCard"},{"type":"Text","owner":"PhotoCard","props":{"content":"Manuel Rovira"}}]},
+      {"type":"Image","display":"Cover","owner":"PhotoCard","insertionAnchor":"cover","props":{"src":"photos/blue-interval.jpg"}},
+      {"type":"Text","display":"Caption","owner":"PhotoCard","insertionAnchor":"caption","props":{"content":"Blue interval, Barcelona."}},
+      {"type":"Pressable","display":"Save photo","owner":"PhotoCard","insertionAnchor":"save","children":[{"type":"Icon","owner":"PhotoCard","props":{"name":"bookmark"}}]}
+    ]
+  }
+}

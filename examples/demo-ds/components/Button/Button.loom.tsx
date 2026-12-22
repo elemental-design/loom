@@ -29,8 +29,8 @@ export function Button({ label, icon, size = "md", intent = "primary", disabled,
       gap={2}
       align="center"
       justify="center"
-      // width="hugging"
-      // height="hugging"
+      width="hugging"
+      height="hugging"
     >
       {icon && <Icon name={icon} size={iconSize(size)} color={fg(intent)} />}
       <Text typography={typo(size)} color={fg(intent)}>

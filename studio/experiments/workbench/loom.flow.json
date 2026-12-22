@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "entry": "canvas",
+  "requires": {
+    "cmp_workbench": "1.0.0"
+  },
+  "state": {
+    "desert": false,
+    "credits": false,
+    "phone": false
+  },
+  "screens": [
+    {
+      "id": "canvas",
+      "title": "Canvas",
+      "components": [
+        {
+          "id": "editor",
+          "type": "cmp_workbench",
+          "fixture": "canvas",
+          "bindings": {
+            "desert": "desert",
+            "credits": "credits",
+            "phone": "phone"
+          },
+          "actions": {
+            "onCanvas": {
+              "kind": "navigate",
+              "screen": "canvas"
+            },
+            "onPages": {
+              "kind": "navigate",
+              "screen": "pages"
+            },
+            "onAssets": {
+              "kind": "navigate",
+              "screen": "assets"
+            },
+            "onPreview": {
+              "kind": "navigate",
+              "screen": "preview"
+            },
+            "onTemplate": {
+              "kind": "toggle",
+              "key": "desert"
+            },
+            "onCredits": {
+              "kind": "toggle",
+              "key": "credits"
+            },
+            "onDevice": {
+              "kind": "toggle",
+              "key": "phone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "title": "Pages",
+      "components": [
+        {
+          "id": "editor",
+          "type": "cmp_workbench",
+          "fixture": "pages",
+          "bindings": {
+            "desert": "desert",
+            "credits": "credits",
+            "phone": "phone"
+          },
+          "actions": {
+            "onCanvas": {
+              "kind": "navigate",
+              "screen": "canvas"
+            },
+            "onPages": {
+              "kind": "navigate",
+              "screen": "pages"
+            },
+            "onAssets": {
+              "kind": "navigate",
+              "screen": "assets"
+            },
+            "onPreview": {
+              "kind": "navigate",
+              "screen": "preview"
+            },
+            "onTemplate": {
+              "kind": "toggle",
+              "key": "desert"
+            },
+            "onCredits": {
+              "kind": "toggle",
+              "key": "credits"
+            },
+            "onDevice": {
+              "kind": "toggle",
+              "key": "phone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "Assets",
+      "components": [
+        {
+          "id": "editor",
+          "type": "cmp_workbench",
+          "fixture": "assets",
+          "bindings": {
+            "desert": "desert",
+            "credits": "credits",
+            "phone": "phone"
+          },
+          "actions": {
+            "onCanvas": {
+              "kind": "navigate",
+              "screen": "canvas"
+            },
+            "onPages": {
+              "kind": "navigate",
+              "screen": "pages"
+            },
+            "onAssets": {
+              "kind": "navigate",
+              "screen": "assets"
+            },
+            "onPreview": {
+              "kind": "navigate",
+              "screen": "preview"
+            },
+            "onTemplate": {
+              "kind": "toggle",
+              "key": "desert"
+            },
+            "onCredits": {
+              "kind": "toggle",
+              "key": "credits"
+            },
+            "onDevice": {
+              "kind": "toggle",
+              "key": "phone"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "preview",
+      "title": "Preview",
+      "components": [
+        {
+          "id": "editor",
+          "type": "cmp_workbench",
+          "fixture": "preview",
+          "bindings": {
+            "desert": "desert",
+            "credits": "credits",
+            "phone": "phone"
+          },
+          "actions": {
+            "onCanvas": {
+              "kind": "navigate",
+              "screen": "canvas"
+            },
+            "onPages": {
+              "kind": "navigate",
+              "screen": "pages"
+            },
+            "onAssets": {
+              "kind": "navigate",
+              "screen": "assets"
+            },
+            "onPreview": {
+              "kind": "navigate",
+              "screen": "preview"
+            },
+            "onTemplate": {
+              "kind": "toggle",
+              "key": "desert"
+            },
+            "onCredits": {
+              "kind": "toggle",
+              "key": "credits"
+            },
+            "onDevice": {
+              "kind": "toggle",
+              "key": "phone"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

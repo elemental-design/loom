@@ -18,6 +18,8 @@ import {
   boxStyle, colorOf, sizeStyle, spaceOf, stackStyle, typographyOf, zAlignParts,
 } from "./style.js"
 
+declare const process: { env: { NODE_ENV?: string } }
+
 export interface Primitives {
   ThemeProvider: typeof ThemeProvider
   HStack: (props: HStackProps) => ReactNode
@@ -183,6 +185,7 @@ export const createPrimitives = (host: Host): Primitives => {
 
   const Icon = ({ name, size = 20, color = "textPrimary" }: IconProps) => {
     const theme = useTheme()
+    if (host.Icon) return <host.Icon name={name} size={size} color={colorOf(theme, color)} />
     if (!warned.has(name)) {
       warned.add(name)
       if (process.env.NODE_ENV !== "production") {

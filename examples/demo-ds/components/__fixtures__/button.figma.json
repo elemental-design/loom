@@ -7,7 +7,7 @@
     "children": [
       {
         "id": "0:1",
-        "name": "Badge",
+        "name": "Button",
         "type": "PAGE",
         "scrollBehavior": "SCROLLS",
         "children": [
@@ -19,13 +19,13 @@
             "absoluteBoundingBox": {
               "x": 0,
               "y": 0,
-              "width": 38,
+              "width": 45,
               "height": 44
             },
             "absoluteRenderBounds": {
               "x": 0,
               "y": 0,
-              "width": 38,
+              "width": 45,
               "height": 44
             },
             "constraints": {
@@ -46,10 +46,10 @@
             ],
             "x": 0,
             "y": 0,
-            "width": 38,
+            "width": 45,
             "height": 44,
             "size": {
-              "x": 38,
+              "x": 45,
               "y": 44
             },
             "strokes": [],
@@ -72,7 +72,7 @@
               }
             ],
             "fillGeometry": [],
-            "layoutMode": "NONE",
+            "layoutMode": "HORIZONTAL",
             "paddingLeft": 12,
             "paddingRight": 12,
             "paddingTop": 12,
@@ -106,13 +106,13 @@
                 "absoluteBoundingBox": {
                   "x": 12,
                   "y": 12,
-                  "width": 14,
+                  "width": 21,
                   "height": 20
                 },
                 "absoluteRenderBounds": {
                   "x": 12,
                   "y": 12,
-                  "width": 14,
+                  "width": 21,
                   "height": 20
                 },
                 "constraints": {
@@ -133,10 +133,10 @@
                 ],
                 "x": 12,
                 "y": 12,
-                "width": 14,
+                "width": 21,
                 "height": 20,
                 "size": {
-                  "x": 14,
+                  "x": 21,
                   "y": 20
                 },
                 "fills": [
@@ -207,7 +207,7 @@
   "componentSets": {},
   "schemaVersion": 0,
   "styles": {},
-  "name": "Badge",
+  "name": "Button",
   "lastModified": "<lastModified>",
   "version": "0",
   "role": "owner",

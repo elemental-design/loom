@@ -3,7 +3,8 @@ import { dirname, relative, resolve } from "node:path"
 import type { Diagnostic } from "../diagnostics.js"
 import type { IRComponent } from "../ir/types.js"
 import type { TokensDef } from "../tokens/define.js"
-import { loadConfig, loadTsModule } from "../config.js"
+import { loadConfig } from "../config.js"
+import { loadProjectTokens, forTargets } from "../tokens/project.js"
 import { emitSwiftUIComponent } from "./emit-component.js"
 import { emitSwiftUITokens, type SwiftUIOptions } from "./emit-tokens.js"
 import { GENERATED_MARK, SwiftUIError } from "./common.js"
@@ -60,7 +61,8 @@ export async function runGenSwiftUI(cwd: string, options: { check?: boolean } = 
     cwd = realpathSync(cwd)
     const config = await loadConfig(cwd)
     if (!config.swiftui?.out) return [diagnostic("loom.config.ts", "Set swiftui.out before running loom gen swiftui")]
-    const tokens = await loadTsModule<TokensDef>(resolve(cwd, config.tokens))
+    const { def, active } = await loadProjectTokens(cwd, config)
+    const tokens = active ? forTargets(active) : def
     const irDir = resolve(cwd, config.out.ir)
     if (!existsSync(irDir)) return [diagnostic(config.out.ir, "IR directory is missing; run loom extract first")]
     const irs = readdirSync(irDir).filter(f => f.endsWith(".ir.json")).sort().map(f => JSON.parse(readFileSync(resolve(irDir, f), "utf8")) as IRComponent)

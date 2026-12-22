@@ -1,0 +1,153 @@
+{
+  "shapes" : [
+    {
+      "fill" : "#302C39",
+      "fontSize" : 24,
+      "height" : 1,
+      "id" : "66520848-CF61-475C-9EE0-3A317FDCF4CD",
+      "kind" : "Text",
+      "name" : "Text",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Text",
+      "width" : 1,
+      "x" : 16.7763671875,
+      "y" : -231.7021484375
+    },
+    {
+      "fill" : "#B7A6DF",
+      "fontSize" : 24,
+      "groups" : [
+        {
+          "id" : "1958C5D3-20BA-42E8-BA77-9F6B1343AE6A",
+          "name" : "Group"
+        }
+      ],
+      "height" : 389.25390625,
+      "id" : "0A777169-95B1-47C9-96ED-BF0BF08AA64B",
+      "kind" : "Rectangle",
+      "name" : "Rectangle",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Text",
+      "width" : 503.23046875,
+      "x" : -168.9228515625,
+      "y" : -299.1474609375
+    },
+    {
+      "fill" : "#302C39",
+      "fontSize" : 24,
+      "groups" : [
+        {
+          "id" : "1958C5D3-20BA-42E8-BA77-9F6B1343AE6A",
+          "name" : "Group"
+        }
+      ],
+      "height" : 133.5546875,
+      "id" : "5BE58758-EB5F-4246-A7F2-A88B77CD038F",
+      "kind" : "Text",
+      "name" : "Hello",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Hello World",
+      "width" : 143.0859375,
+      "x" : -12.9150390625,
+      "y" : -230.5693359375
+    },
+    {
+      "fill" : "#B7A6DF",
+      "fontSize" : 24,
+      "height" : 79.32421875,
+      "id" : "8A491AC0-0227-41DA-92F3-60244AE670F2",
+      "kind" : "Rectangle",
+      "name" : "Rectangle",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Text",
+      "width" : 263.4296875,
+      "x" : -72.3271484375,
+      "y" : -413.9736328125
+    },
+    {
+      "fill" : "#B7A6DF",
+      "fontSize" : 24,
+      "groups" : [
+        {
+          "id" : "C72D4D90-28BC-40FB-B5EC-B4C8F8411DD8",
+          "name" : "Card"
+        }
+      ],
+      "height" : 160,
+      "id" : "56E2DFED-37F9-4757-88A1-4844AB367E18",
+      "kind" : "Rectangle",
+      "name" : "Frame",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Text",
+      "width" : 240,
+      "x" : 367.0830078125,
+      "y" : -350.1572265625
+    },
+    {
+      "fill" : "#302C39",
+      "fontSize" : 24,
+      "groups" : [
+        {
+          "id" : "C72D4D90-28BC-40FB-B5EC-B4C8F8411DD8",
+          "name" : "Card"
+        }
+      ],
+      "height" : 136,
+      "id" : "153CB0C8-F225-4A7C-900E-B0F78CA0233A",
+      "kind" : "Text",
+      "name" : "Label",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Card title",
+      "width" : 216,
+      "x" : 379.0830078125,
+      "y" : -338.1572265625
+    },
+    {
+      "fill" : "#B7A6DF",
+      "fontSize" : 24,
+      "groups" : [
+        {
+          "id" : "3480E7AF-28EA-4392-AC72-6FDDEF0919ED",
+          "name" : "Card"
+        }
+      ],
+      "height" : 323.40625,
+      "id" : "36661764-D917-4787-89AD-1D88E268FDA0",
+      "kind" : "Rectangle",
+      "name" : "Frame",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Text",
+      "width" : 237.8203125,
+      "x" : 710.3056640625,
+      "y" : -296.9462890625
+    },
+    {
+      "fill" : "#302C39",
+      "fontSize" : 24,
+      "groups" : [
+        {
+          "id" : "3480E7AF-28EA-4392-AC72-6FDDEF0919ED",
+          "name" : "Card"
+        }
+      ],
+      "height" : 299.40625,
+      "id" : "6A144F0A-A560-46EE-A102-548A41F085E9",
+      "kind" : "Text",
+      "name" : "Label",
+      "stroke" : "#443C58",
+      "strokeWidth" : 0,
+      "text" : "Card title",
+      "width" : 213.8203125,
+      "x" : 722.3056640625,
+      "y" : -284.9462890625
+    }
+  ],
+  "version" : 2
+}

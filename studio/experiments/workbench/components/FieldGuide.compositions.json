@@ -1,0 +1,18 @@
+{
+  "examples": [
+    {
+      "name": "Alpine",
+      "params": {
+        "desert": false,
+        "credits": false
+      }
+    },
+    {
+      "name": "Desert",
+      "params": {
+        "desert": true,
+        "credits": true
+      }
+    }
+  ]
+}

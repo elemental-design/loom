@@ -1,0 +1,24 @@
+{
+  "examples": [
+    {
+      "name": "Dune study",
+      "params": {
+        "title": "Dune study",
+        "author": "Fernando Paredes Murillo",
+        "photo": "/photos/dunes.jpg",
+        "caption": "A trail of footsteps follows the crest of a rust-colored dune.",
+        "tall": true
+      }
+    },
+    {
+      "name": "Blue interval",
+      "params": {
+        "title": "Blue interval",
+        "author": "Alan Rodriguez",
+        "photo": "/photos/surf.jpg",
+        "caption": "Two surfers cut across a breaking Pacific wave.",
+        "tall": false
+      }
+    }
+  ]
+}

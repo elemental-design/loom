@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "entry": "feed",
+  "requires": {
+    "cmp_journal_bar": "1.0.0",
+    "cmp_photo_post": "1.1.0",
+    "cmp_photo_tile": "1.0.0"
+  },
+  "state": {
+    "liked": false,
+    "bookmarked": false
+  },
+  "screens": [
+    {
+      "id": "feed",
+      "title": "Field notes",
+      "components": [
+        {
+          "id": "navigation",
+          "type": "cmp_journal_bar",
+          "content": {
+            "title": "Field notes",
+            "destination": "Saved"
+          },
+          "actions": {
+            "onOpen": {
+              "kind": "navigate",
+              "screen": "saved"
+            }
+          }
+        },
+        {
+          "id": "canal",
+          "type": "cmp_photo_post",
+          "fixture": "canal",
+          "bindings": {
+            "liked": "liked",
+            "saved": "bookmarked"
+          },
+          "actions": {
+            "onLike": {
+              "kind": "toggle",
+              "key": "liked"
+            },
+            "onSave": {
+              "kind": "toggle",
+              "key": "bookmarked"
+            },
+            "onCreator": {
+              "kind": "navigate",
+              "screen": "creator"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "saved",
+      "title": "Saved",
+      "components": [
+        {
+          "id": "navigation",
+          "type": "cmp_journal_bar",
+          "content": {
+            "title": "Saved",
+            "destination": "Journal"
+          },
+          "actions": {
+            "onOpen": {
+              "kind": "navigate",
+              "screen": "feed"
+            }
+          }
+        },
+        {
+          "id": "canal",
+          "type": "cmp_photo_post",
+          "fixture": "canal",
+          "bindings": {
+            "liked": "liked",
+            "saved": "bookmarked"
+          },
+          "actions": {
+            "onLike": {
+              "kind": "toggle",
+              "key": "liked"
+            },
+            "onSave": {
+              "kind": "toggle",
+              "key": "bookmarked"
+            },
+            "onCreator": {
+              "kind": "navigate",
+              "screen": "creator"
+            }
+          },
+          "visibleWhen": "bookmarked"
+        }
+      ]
+    },
+    {
+      "id": "creator",
+      "title": "Iustin Minut",
+      "components": [
+        {
+          "id": "navigation",
+          "type": "cmp_journal_bar",
+          "content": {
+            "title": "Iustin Minut",
+            "destination": "Journal"
+          },
+          "actions": {
+            "onOpen": {
+              "kind": "navigate",
+              "screen": "feed"
+            }
+          }
+        },
+        {
+          "id": "tile",
+          "type": "cmp_photo_tile",
+          "content": {
+            "title": "Canal crossing",
+            "photo": "/photos/canal.jpg",
+            "caption": "Boats gather along the canal between rows of sunlit palazzi.",
+            "author": "Iustin Minut",
+            "tall": true
+          },
+          "actions": {
+            "onOpen": {
+              "kind": "navigate",
+              "screen": "feed"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

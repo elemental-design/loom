@@ -1,0 +1,13 @@
+{
+  "examples": [
+    {
+      "name": "Desktop",
+      "params": {
+        "title": "Home",
+        "desert": false,
+        "phone": false,
+        "credits": false
+      }
+    }
+  ]
+}

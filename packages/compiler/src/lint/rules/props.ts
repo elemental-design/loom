@@ -30,7 +30,7 @@ export function propRules(codes: ReadonlySet<string>): Rule {
           const b = bad(inSet(ctx.vocab.colors))
           if (b.length) emit("LOOM203", "error", `${where} may resolve to unknown color ${show(b)}`)
         } else if (kind === "spacing") {
-          const b = bad((v) => typeof v === "number" && ctx.vocab.spacing.has(String(v)))
+          const b = bad((v) => (typeof v === "number" || typeof v === "string" && !/^\d+$/.test(v)) && ctx.vocab.spacing.has(String(v)))
           if (b.length) emit("LOOM204", "error", `${where} may resolve to ${show(b)}, not in the spacing scale`)
         } else if (kind === "radius") {
           const b = bad((v) => typeof v === "string" && ctx.vocab.radius.has(v))

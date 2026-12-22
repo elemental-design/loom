@@ -1,0 +1,53 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "save-action-swiftui",
+  "type": "registry:file",
+  "title": "Save action for SwiftUI",
+  "description": "Illustrative source for an existing SwiftUI target. The parent supplies the localized label and save action. Paths are examples.",
+  "files": [
+    {
+      "path": "examples/swiftui/SaveAction.swift",
+      "type": "registry:file",
+      "target": "ios/Sources/JournalUI/SaveAction.swift",
+      "content": "import SwiftUI\n\npublic struct SaveAction: View {\n    private let label: String\n    private let disabled: Bool\n    private let onSave: () -> Void\n\n    public init(label: String, disabled: Bool = false, onSave: @escaping () -> Void) {\n        self.label = label\n        self.disabled = disabled\n        self.onSave = onSave\n    }\n\n    public var body: some View {\n        SwiftUI.Button(action: onSave) {\n            Text(verbatim: label)\n        }\n        .disabled(disabled)\n    }\n}\n"
+    }
+  ],
+  "meta": {
+    "loom": {
+      "example": true,
+      "id": "cmp_save_action",
+      "version": "1.0.0",
+      "target": "swiftui",
+      "ownership": "copy",
+      "requires": [
+        "SwiftUI",
+        "Swift target JournalUI"
+      ],
+      "props": {
+        "label": "string",
+        "disabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "events": {
+        "onSave": "() -> void"
+      },
+      "scenarios": [
+        {
+          "label": "Save",
+          "activate": true,
+          "events": [
+            "onSave"
+          ]
+        },
+        {
+          "label": "Unsave",
+          "disabled": true,
+          "activate": true,
+          "events": []
+        }
+      ]
+    }
+  }
+}
